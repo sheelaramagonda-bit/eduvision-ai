@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduVision AI | Learning Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules-details.css') }}">
+</head>
+
+<body>
+
+<!-- FLASH MESSAGE HANDLING -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<!-- PREMIUM BACKGROUND -->
+<div class="background">
+    <div class="aurora aurora1"></div>
+    <div class="aurora aurora2"></div>
+    <div class="shooting-star star1"></div>
+    <div class="shooting-star star2"></div>
+    <div class="shooting-star star3"></div>
+    <div class="shooting-star star4"></div>
+</div>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>EduVision AI</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/modules" class="active">Modules</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="/login" class="login-btn">Login</a>
+            <a href="/register" class="start-btn">Get Started</a>
+        </div>
+
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="module-hero">
+
+    <div class="hero-left">
+
+        <span class="module-tag">
+            <i class="fa-solid fa-chart-line"></i>
+            LEARNING ANALYTICS
+        </span>
+
+        <h1>
+            Learning
+            <span>Dashboard</span>
+        </h1>
+
+        <p>
+            The Learning Dashboard acts as the central hub of EduVision AI,
+            bringing together all learning modules in one place. It enables
+            students to monitor their progress, track completed activities,
+            view achievements, and access every module efficiently through a
+            single personalized dashboard.
+        </p>
+
+        <a href="#about-module" class="explore-btn">
+            Learn More
+            <i class="fa-solid fa-arrow-down"></i>
+        </a>
+
+    </div>
+
+    <div class="hero-right">
+        <div class="robot-circle">
+            <i class="fa-solid fa-chart-line"></i>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT THIS MODULE -->
+<section class="about-module" id="about-module">
+
+    <div class="section-title">
+
+        <span>WHY THIS MODULE?</span>
+
+        <h2>
+            Why We Included
+            <br>
+            Learning Dashboard
+        </h2>
+
+        <p>
+            The Learning Dashboard serves as the central control panel
+            of EduVision AI. It brings together all learning modules,
+            allowing students to easily access every feature, monitor
+            their learning journey, and manage their overall academic
+            progress from one place.
+        </p>
+
+    </div>
+
+    <div class="content-box">
+
+        <p>
+            EduVision AI consists of intelligent modules such as AI Skill
+            Gap Analyzer, Coding Practice, Resume Builder, Mock Interview,
+            and Notifications. Managing these modules separately can become
+            confusing for students as their learning activities increase.
+        </p>
+
+        <p>
+            The Learning Dashboard solves this problem by integrating
+            all modules into a single interface. Students can quickly
+            navigate to any module, monitor completed activities,
+            track their learning progress, review achievements,
+            and stay organized throughout their educational journey.
+        </p>
+
+        <p>
+            Instead of opening different pages to check progress,
+            students receive one personalized dashboard where every
+            important learning activity is displayed together. This
+            improves productivity, saves time, and creates a smoother
+            and more organized learning experience.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- WHY IS IT IMPORTANT? -->
+<section class="why-module">
+
+    <div class="section-title">
+
+        <span>IMPORTANCE</span>
+
+        <h2>
+            How This Module
+            <br>
+            Helps Students
+        </h2>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <i class="fa-solid fa-layer-group"></i>
+
+            <h3>All Modules in One Place</h3>
+
+            <p>
+                Access AI Skill Gap Analyzer, Coding Practice,
+                Resume Builder, Mock Interview, and Notifications
+                from one centralized dashboard.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h3>Track Learning Progress</h3>
+
+            <p>
+                Monitor completed activities, learning milestones,
+                and overall academic progress through a simple and
+                organized dashboard.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-bullseye"></i>
+
+            <h3>Improves Productivity</h3>
+
+            <p>
+                Students can quickly switch between modules without
+                searching through multiple pages, saving valuable
+                time and improving learning efficiency.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-user-graduate"></i>
+
+            <h3>Personalized Experience</h3>
+
+            <p>
+                The dashboard provides a personalized overview of
+                each student's learning journey, helping them stay
+                organized and focused on achieving their goals.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FUTURE SCOPE -->
+<section class="future-section">
+
+    <div class="section-title">
+
+        <span>FUTURE SCOPE</span>
+
+        <h2>
+            How This Module
+            <br>
+            Will Help in the Future
+        </h2>
+
+    </div>
+
+    <div class="future-content">
+
+        <p>
+            As educational technology continues to evolve, intelligent
+            dashboards will become an essential part of every learning
+            platform. Students will be able to access all learning
+            modules, monitor their progress, and manage their academic
+            activities from one centralized location.
+        </p>
+
+        <p>
+            In the future, the Learning Dashboard can integrate AI-powered
+            analytics, personalized study plans, real-time performance
+            tracking, attendance monitoring, assignment management,
+            certification progress, and internship tracking. Students
+            will receive customized insights that help them improve
+            continuously.
+        </p>
+
+        <p>
+            By including the Learning Dashboard in EduVision AI, students
+            gain a single platform to manage their learning modules,
+            organize their educational journey, monitor achievements,
+            and make informed decisions that contribute to long-term
+            academic and career success.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion-section">
+
+    <div class="conclusion-box">
+
+        <h2>
+            One Dashboard,
+            Endless Learning.
+        </h2>
+
+        <p>
+            The Learning Dashboard serves as the central hub of
+            EduVision AI by bringing together all learning modules
+            into one organized platform. It helps students easily
+            access every feature, monitor their academic progress,
+            track achievements, and manage their complete learning
+            journey efficiently. With everything available in one
+            place, students can stay focused, organized, and better
+            prepared for academic success and future career opportunities.
+        </p>
+
+        <a href="/modules" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Modules
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>
+        © 2026 EduVision AI | Empowering Students Through Intelligent Learning.
+    </p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

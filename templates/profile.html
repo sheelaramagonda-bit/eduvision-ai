@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050617">
+ 
+    <title>My Profile | EduVision AI</title>
+ 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ 
+    <style>
+        :root {
+            --bg:#050617;
+            --panel:rgba(17,21,48,.82);
+            --border:rgba(154,145,255,.20);
+            --text:#f5f5ff;
+            --muted:#969bbd;
+            --purple:#a78bfa;
+            --pink:#f472b6;
+            --cyan:#67e8f9;
+            --green:#6ee7b7;
+        }
+ 
+        * {
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+ 
+        html {
+            scroll-behavior:smooth;
+        }
+ 
+        body {
+            min-height:100vh;
+            color:var(--text);
+            font-family:Inter,sans-serif;
+            background:
+                radial-gradient(ellipse at 12% 10%,rgba(111,66,193,.20),transparent 34%),
+                radial-gradient(ellipse at 90% 30%,rgba(219,39,119,.13),transparent 30%),
+                radial-gradient(ellipse at 50% 100%,rgba(37,99,235,.13),transparent 38%),
+                var(--bg);
+            overflow-x:hidden;
+        }
+ 
+        body::before {
+            content:"";
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            z-index:-1;
+            opacity:.24;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%,white 99%,transparent),
+                radial-gradient(1px 1px at 30% 70%,white 99%,transparent),
+                radial-gradient(2px 2px at 70% 15%,white 99%,transparent),
+                radial-gradient(1px 1px at 85% 75%,white 99%,transparent),
+                radial-gradient(1px 1px at 55% 45%,white 99%,transparent);
+            background-size:260px 260px;
+        }
+ 
+        button,input,select,textarea {
+            font:inherit;
+        }
+ 
+        button {
+            cursor:pointer;
+        }
+ 
+        a {
+            color:inherit;
+            text-decoration:none;
+        }
+ 
+        [hidden] {
+            display:none!important;
+        }
+ 
+        .app-layout {
+            min-height:100vh;
+        }
+ 
+        /* SIDEBAR */
+ 
+        .sidebar {
+            width:255px;
+            position:fixed;
+            inset:0 auto 0 0;
+            z-index:30;
+            padding:27px 18px;
+            display:flex;
+            flex-direction:column;
+            background:rgba(6,8,28,.96);
+            border-right:1px solid var(--border);
+            backdrop-filter:blur(22px);
+            transition:transform .25s ease;
+        }
+ 
+        .brand {
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:0 8px;
+            margin-bottom:38px;
+        }
+ 
+        .brand-icon {
+            width:43px;
+            height:43px;
+            display:grid;
+            place-items:center;
+            flex-shrink:0;
+            border-radius:14px;
+            background:linear-gradient(135deg,#8b5cf6,#ec4899);
+            box-shadow:0 0 25px rgba(168,85,247,.28);
+            font-size:19px;
+        }
+ 
+        .brand-name {
+            font-family:Poppins,sans-serif;
+            font-size:15px;
+            font-weight:800;
+        }
+ 
+        .brand-name span {
+            display:block;
+            margin-top:3px;
+            color:#c4b5fd;
+            font-size:9px;
+            font-weight:500;
+            letter-spacing:1.5px;
+        }
+ 
+        .nav-label {
+            padding:0 12px;
+            margin-bottom:12px;
+            color:#737997;
+            font-size:10px;
+            font-weight:800;
+            letter-spacing:1.7px;
+            text-transform:uppercase;
+        }
+ 
+        .nav-list {
+            display:grid;
+            gap:7px;
+        }
+ 
+        .nav-item {
+            min-height:46px;
+            display:flex;
+            align-items:center;
+            gap:13px;
+            padding:0 14px;
+            border:1px solid transparent;
+            border-radius:13px;
+            color:#a4a8c4;
+            font-size:12px;
+            font-weight:600;
+            transition:.2s;
+        }
+ 
+        .nav-item i {
+            width:19px;
+            text-align:center;
+            font-size:15px;
+        }
+ 
+        .nav-item:hover {
+            color:white;
+            background:rgba(139,92,246,.10);
+            border-color:var(--border);
+            transform:translateX(3px);
+        }
+ 
+        .nav-item.active {
+            color:white;
+            background:linear-gradient(105deg,rgba(139,92,246,.25),rgba(236,72,153,.11));
+            border-color:rgba(167,139,250,.30);
+            box-shadow:inset 3px 0 #c084fc;
+        }
+ 
+        .sidebar-bottom {
+            margin-top:auto;
+        }
+ 
+        .help-card {
+            padding:17px;
+            border:1px solid var(--border);
+            border-radius:17px;
+            background:linear-gradient(140deg,rgba(139,92,246,.14),rgba(236,72,153,.07));
+        }
+ 
+        .help-card i {
+            color:#c4b5fd;
+            font-size:19px;
+        }
+ 
+        .help-card h4 {
+            margin:12px 0 6px;
+            font-size:12px;
+        }
+ 
+        .help-card p {
+            color:var(--muted);
+            font-size:11px;
+            line-height:1.7;
+        }
+ 
+        .help-card a {
+            display:inline-block;
+            margin-top:13px;
+            color:#d8b4fe;
+            font-size:11px;
+            font-weight:700;
+        }
+ 
+        .mobile-close,
+        .mobile-menu {
+            display:none;
+        }
+ 
+        /* MAIN */
+ 
+        .main {
+            width:calc(100% - 255px);
+            min-height:100vh;
+            margin-left:255px;
+            padding:30px 36px 45px;
+        }
+ 
+        .topbar {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:20px;
+            margin-bottom:30px;
+        }
+ 
+        .topbar-left {
+            display:flex;
+            align-items:flex-start;
+            gap:12px;
+        }
+ 
+        .breadcrumb {
+            margin-bottom:8px;
+            color:var(--muted);
+            font-size:11px;
+        }
+ 
+        .breadcrumb span {
+            margin:0 7px;
+            color:#6c7194;
+        }
+ 
+        .page-title {
+            font-family:Poppins,sans-serif;
+            font-size:clamp(26px,3vw,34px);
+            font-weight:800;
+            letter-spacing:-1px;
+        }
+ 
+        .gradient {
+            color:transparent;
+            background:linear-gradient(90deg,#c4b5fd,#f9a8d4);
+            background-clip:text;
+            -webkit-background-clip:text;
+        }
+ 
+        .page-subtitle {
+            margin-top:7px;
+            color:var(--muted);
+            font-size:12px;
+            line-height:1.8;
+        }
+ 
+        .top-actions {
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+ 
+        .icon-button {
+            width:43px;
+            height:43px;
+            display:grid;
+            place-items:center;
+            flex-shrink:0;
+            color:#d4d4f5;
+            background:var(--panel);
+            border:1px solid var(--border);
+            border-radius:14px;
+            transition:.2s;
+        }
+ 
+        .icon-button:hover {
+            border-color:var(--purple);
+        }
+ 
+        .mini-avatar {
+            width:43px;
+            height:43px;
+            display:grid;
+            place-items:center;
+            overflow:hidden;
+            border:2px solid rgba(196,181,253,.7);
+            border-radius:15px;
+            background:linear-gradient(135deg,#8b5cf6,#ec4899);
+            font-size:17px;
+            font-weight:800;
+        }
+ 
+        .mini-avatar img {
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+ 
+        /* CARDS */
+ 
+        .glass-card {
+            min-width:0;
+            background:var(--panel);
+            border:1px solid var(--border);
+            border-radius:22px;
+            backdrop-filter:blur(18px);
+            box-shadow:0 15px 45px rgba(0,0,0,.13);
+        }
+ 
+        .content-card {
+            padding:24px;
+        }
+ 
+        .section-heading {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:15px;
+            margin-bottom:20px;
+        }
+ 
+        .section-heading h2 {
+            font-family:Poppins,sans-serif;
+            font-size:16px;
+        }
+ 
+        .section-heading p {
+            margin-top:5px;
+            color:var(--muted);
+            font-size:11px;
+            line-height:1.7;
+        }
+ 
+        /* PROFILE HERO */
+ 
+        .profile-hero {
+            position:relative;
+            display:grid;
+            grid-template-columns:auto minmax(0,1fr) auto;
+            align-items:center;
+            gap:24px;
+            padding:28px;
+            margin-bottom:23px;
+            overflow:hidden;
+            background:
+                radial-gradient(ellipse at 10% 0%,rgba(139,92,246,.20),transparent 47%),
+                radial-gradient(ellipse at 90% 100%,rgba(236,72,153,.14),transparent 40%),
+                var(--panel);
+        }
+ 
+        .profile-hero::after {
+            content:"";
+            position:absolute;
+            width:200px;
+            height:200px;
+            top:-130px;
+            right:22%;
+            border-radius:50%;
+            border:1px solid rgba(196,181,253,.15);
+            box-shadow:
+                0 0 0 25px rgba(196,181,253,.025),
+                0 0 0 50px rgba(196,181,253,.02);
+            pointer-events:none;
+        }
+ 
+        .avatar-wrap {
+            position:relative;
+            z-index:1;
+        }
+ 
+        .profile-avatar {
+            width:112px;
+            height:112px;
+            display:block;
+            object-fit:cover;
+            overflow:hidden;
+            border:3px solid rgba(196,181,253,.75);
+            border-radius:34px;
+            background:linear-gradient(140deg,#7c3aed,#db2777);
+            box-shadow:0 0 35px rgba(139,92,246,.25);
+            color:white;
+            font-size:42px;
+            font-weight:800;
+        }
+ 
+        .avatar-edit {
+            position:absolute;
+            right:-7px;
+            bottom:40px;
+            width:35px;
+            height:35px;
+            display:grid;
+            place-items:center;
+            color:white;
+            background:#8b5cf6;
+            border:3px solid #11142e;
+            border-radius:12px;
+            font-size:12px;
+        }
+ 
+        .photo-actions {
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+            margin-top:13px;
+        }
+ 
+        .photo-help {
+            margin-top:8px;
+            color:#9298b8;
+            font-size:9px;
+            line-height:1.6;
+        }
+ 
+        .profile-main-info {
+            min-width:0;
+            position:relative;
+            z-index:1;
+        }
+ 
+        .profile-name {
+            overflow-wrap:anywhere;
+            font-family:Poppins,sans-serif;
+            font-size:clamp(21px,2.5vw,29px);
+            font-weight:800;
+        }
+ 
+        .profile-role {
+            margin-top:6px;
+            color:#c4b5fd;
+            font-size:12px;
+            font-weight:600;
+            overflow-wrap:anywhere;
+        }
+ 
+        .profile-email {
+            display:flex;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:9px;
+            margin-top:12px;
+            color:#aeb3d2;
+            font-size:11px;
+            overflow-wrap:anywhere;
+        }
+ 
+        .profile-email i {
+            color:#c4b5fd;
+        }
+ 
+        .status-pill {
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            padding:6px 10px;
+            color:#a7f3d0;
+            background:rgba(16,185,129,.09);
+            border:1px solid rgba(52,211,153,.20);
+            border-radius:50px;
+            font-size:9px;
+            font-weight:700;
+            white-space:nowrap;
+        }
+ 
+        .status-dot {
+            width:6px;
+            height:6px;
+            border-radius:50%;
+            background:#34d399;
+        }
+ 
+        .profile-actions {
+            position:relative;
+            z-index:1;
+            display:flex;
+            flex-direction:column;
+            gap:9px;
+        }
+ 
+        /* BUTTONS */
+ 
+        .btn {
+            min-height:42px;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:8px;
+            padding:0 15px;
+            border:1px solid var(--border);
+            border-radius:12px;
+            color:#e8e5ff;
+            background:rgba(255,255,255,.035);
+            font-size:11px;
+            font-weight:700;
+            transition:.2s;
+            white-space:nowrap;
+        }
+ 
+        .btn:hover {
+            transform:translateY(-2px);
+            border-color:rgba(196,181,253,.55);
+        }
+ 
+        .btn-primary {
+            color:white;
+            background:linear-gradient(110deg,#7c3aed,#c0268c);
+            border-color:transparent;
+            box-shadow:0 7px 22px rgba(139,92,246,.18);
+        }
+ 
+        .btn:disabled {
+            opacity:.5;
+            cursor:not-allowed;
+            transform:none;
+        }
+ 
+        .btn-small {
+            min-height:35px;
+            padding:0 11px;
+            font-size:10px;
+        }
+ 
+        /* STATS */
+ 
+        .stats-grid {
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:15px;
+            margin-bottom:26px;
+        }
+ 
+        .stat-card {
+            padding:19px;
+            transition:.2s;
+        }
+ 
+        .stat-card:hover {
+            transform:translateY(-3px);
+            border-color:rgba(167,139,250,.4);
+        }
+ 
+        .stat-top {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:8px;
+        }
+ 
+        .stat-icon {
+            width:42px;
+            height:42px;
+            display:grid;
+            place-items:center;
+            border-radius:14px;
+            font-size:16px;
+        }
+ 
+        .purple {
+            color:#c4b5fd;
+            background:rgba(139,92,246,.15);
+        }
+ 
+        .pink {
+            color:#f9a8d4;
+            background:rgba(236,72,153,.13);
+        }
+ 
+        .cyan {
+            color:#a5f3fc;
+            background:rgba(34,211,238,.11);
+        }
+ 
+        .green {
+            color:#a7f3d0;
+            background:rgba(52,211,153,.11);
+        }
+ 
+        .stat-label {
+            margin-top:16px;
+            color:var(--muted);
+            font-size:10px;
+            font-weight:600;
+        }
+ 
+        .stat-value {
+            margin-top:7px;
+            font-family:Poppins,sans-serif;
+            font-size:25px;
+            font-weight:800;
+            overflow-wrap:anywhere;
+        }
+ 
+        .stat-caption {
+            margin-top:5px;
+            color:#8187a9;
+            font-size:9px;
+            line-height:1.6;
+        }
+ 
+        /* CONTENT */
+ 
+        .content-grid {
+            display:grid;
+            grid-template-columns:minmax(0,1.3fr) minmax(270px,.8fr);
+            align-items:start;
+            gap:22px;
+        }
+ 
+        .left-column,
+        .right-column {
+            display:grid;
+            gap:22px;
+            min-width:0;
+        }
+ 
+        .form-grid {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:18px;
+        }
+ 
+        .form-group {
+            min-width:0;
+        }
+ 
+        .form-group.full-width {
+            grid-column:1/-1;
+        }
+ 
+        .form-label {
+            display:block;
+            margin-bottom:8px;
+            color:#cdd0e8;
+            font-size:10px;
+            font-weight:700;
+        }
+ 
+        .field-wrap {
+            position:relative;
+        }
+ 
+        .field-wrap>i {
+            position:absolute;
+            top:50%;
+            left:14px;
+            color:#8d91b5;
+            font-size:12px;
+            transform:translateY(-50%);
+            pointer-events:none;
+        }
+ 
+        .form-control {
+            width:100%;
+            min-height:45px;
+            padding:11px 13px;
+            color:#f4f2ff;
+            background:rgba(4,7,27,.57);
+            border:1px solid rgba(148,143,205,.19);
+            border-radius:12px;
+            outline:none;
+            font-size:11px;
+            transition:.2s;
+        }
+ 
+        .field-wrap .form-control {
+            padding-left:38px;
+        }
+ 
+        .form-control:focus {
+            border-color:#a78bfa;
+            box-shadow:0 0 0 3px rgba(167,139,250,.10);
+        }
+ 
+        .form-control:disabled {
+            color:#999fbe;
+            background:rgba(4,7,27,.35);
+            cursor:default;
+            opacity:1;
+        }
+ 
+        select.form-control {
+            color-scheme:dark;
+        }
+ 
+        textarea.form-control {
+            resize:vertical;
+            min-height:100px;
+            line-height:1.7;
+        }
+ 
+        .field-note {
+            margin-top:7px;
+            color:#7f85a7;
+            font-size:9px;
+            line-height:1.7;
+        }
+ 
+        .form-footer {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-top:22px;
+            padding-top:19px;
+            border-top:1px solid rgba(148,143,205,.13);
+        }
+ 
+        .save-message {
+            color:#a7f3d0;
+            font-size:10px;
+            line-height:1.7;
+        }
+ 
+        .save-message.error {
+            color:#fda4af;
+        }
+ 
+        .save-message.info {
+            color:#c4b5fd;
+        }
+ 
+        .form-buttons {
+            display:flex;
+            flex-wrap:wrap;
+            gap:9px;
+        }
+ 
+        /* SKILLS */
+ 
+        .skills-list {
+            display:flex;
+            flex-wrap:wrap;
+            gap:9px;
+            margin-top:16px;
+        }
+ 
+        .skill-tag {
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:9px 12px;
+            color:#dcd5ff;
+            background:rgba(139,92,246,.12);
+            border:1px solid rgba(167,139,250,.23);
+            border-radius:10px;
+            font-size:10px;
+            font-weight:600;
+        }
+ 
+        .skill-tag:nth-child(3n+2) {
+            color:#f9c5e3;
+            background:rgba(236,72,153,.08);
+            border-color:rgba(236,72,153,.20);
+        }
+ 
+        .skill-tag:nth-child(3n) {
+            color:#a5f3fc;
+            background:rgba(34,211,238,.07);
+            border-color:rgba(34,211,238,.17);
+        }
+ 
+        .skills-empty {
+            color:var(--muted);
+            font-size:11px;
+            line-height:1.8;
+        }
+ 
+        /* CAREER */
+ 
+        .career-card {
+            position:relative;
+            overflow:hidden;
+            background:
+                radial-gradient(ellipse at 100% 0%,rgba(236,72,153,.12),transparent 55%),
+                var(--panel);
+        }
+ 
+        .career-symbol {
+            width:52px;
+            height:52px;
+            display:grid;
+            place-items:center;
+            margin-bottom:17px;
+            color:#e9d5ff;
+            background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(236,72,153,.2));
+            border:1px solid rgba(196,181,253,.22);
+            border-radius:17px;
+            font-size:21px;
+        }
+ 
+        .career-card>p {
+            margin-top:9px;
+            color:var(--muted);
+            font-size:11px;
+            line-height:1.8;
+        }
+ 
+        .career-detail {
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-start;
+            gap:12px;
+            padding:13px 0;
+            border-bottom:1px solid rgba(148,143,205,.12);
+        }
+ 
+        .career-detail:last-child {
+            border-bottom:0;
+        }
+ 
+        .career-detail span {
+            color:var(--muted);
+            font-size:10px;
+        }
+ 
+        .career-detail strong {
+            max-width:60%;
+            text-align:right;
+            overflow-wrap:anywhere;
+            color:#e9ddff;
+            font-size:10px;
+        }
+ 
+        /* SECURITY */
+ 
+        .security-row {
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:15px 0;
+            border-bottom:1px solid rgba(148,143,205,.12);
+        }
+ 
+        .security-row:last-of-type {
+            border-bottom:0;
+        }
+ 
+        .security-icon {
+            width:40px;
+            height:40px;
+            flex-shrink:0;
+            display:grid;
+            place-items:center;
+            color:#c4b5fd;
+            background:rgba(139,92,246,.12);
+            border-radius:13px;
+        }
+ 
+        .security-info {
+            flex:1;
+            min-width:0;
+        }
+ 
+        .security-info h4 {
+            font-size:11px;
+        }
+ 
+        .security-info p {
+            margin-top:5px;
+            color:var(--muted);
+            font-size:9px;
+            line-height:1.7;
+            overflow-wrap:anywhere;
+        }
+ 
+        .security-note {
+            margin-top:15px;
+            padding:13px;
+            color:#bfc4e4;
+            background:rgba(34,211,238,.055);
+            border:1px solid rgba(34,211,238,.13);
+            border-radius:12px;
+            font-size:9px;
+            line-height:1.8;
+        }
+ 
+        .security-note i {
+            margin-right:6px;
+            color:var(--cyan);
+        }
+ 
+        /* TOAST */
+ 
+        .toast {
+            position:fixed;
+            right:25px;
+            bottom:25px;
+            z-index:100;
+            max-width:min(390px,calc(100vw - 40px));
+            padding:15px 19px;
+            color:#f5f5ff;
+            background:#171a36;
+            border:1px solid rgba(167,139,250,.4);
+            border-radius:14px;
+            box-shadow:0 15px 45px rgba(0,0,0,.35);
+            font-size:11px;
+            line-height:1.7;
+            opacity:0;
+            transform:translateY(15px);
+            pointer-events:none;
+            transition:.25s;
+        }
+ 
+        .toast.show {
+            opacity:1;
+            transform:translateY(0);
+        }
+ 
+        .toast.error {
+            border-color:rgba(251,113,133,.5);
+        }
+ 
+        .page-footer {
+            padding:28px 0 5px;
+            color:#707695;
+            text-align:center;
+            font-size:10px;
+            line-height:1.8;
+        }
+ 
+        /* RESPONSIVE */
+ 
+        @media(max-width:1200px) {
+            .main {
+                padding:26px 23px 36px;
+            }
+ 
+            .stats-grid {
+                grid-template-columns:repeat(2,minmax(0,1fr));
+            }
+ 
+            .profile-hero {
+                grid-template-columns:auto minmax(0,1fr);
+            }
+ 
+            .profile-actions {
+                grid-column:1/-1;
+                flex-direction:row;
+            }
+ 
+            .content-grid {
+                grid-template-columns:1fr;
+            }
+ 
+            .right-column {
+                grid-template-columns:repeat(2,minmax(0,1fr));
+                align-items:start;
+            }
+        }
+ 
+        @media(max-width:760px) {
+            .sidebar {
+                width:270px;
+                transform:translateX(-105%);
+                box-shadow:20px 0 60px rgba(0,0,0,.3);
+            }
+ 
+            .sidebar.open {
+                transform:translateX(0);
+            }
+ 
+            .mobile-close {
+                display:grid;
+                margin-left:auto;
+            }
+ 
+            .brand {
+                margin-bottom:25px;
+            }
+ 
+            .main {
+                width:100%;
+                margin-left:0;
+                padding:22px 16px 30px;
+            }
+ 
+            .topbar {
+                align-items:flex-start;
+                margin-bottom:24px;
+            }
+ 
+            .mobile-menu {
+                display:grid;
+            }
+ 
+            .top-actions {
+                gap:8px;
+            }
+ 
+            .page-title {
+                font-size:26px;
+            }
+ 
+            .page-subtitle {
+                font-size:11px;
+            }
+ 
+            .profile-hero {
+                padding:22px 19px;
+                grid-template-columns:1fr;
+                justify-items:start;
+                gap:17px;
+            }
+ 
+            .profile-avatar {
+                width:95px;
+                height:95px;
+                border-radius:29px;
+                font-size:35px;
+            }
+ 
+            .profile-actions {
+                grid-column:auto;
+                flex-direction:row;
+                flex-wrap:wrap;
+            }
+ 
+            .content-card {
+                padding:20px 17px;
+            }
+ 
+            .right-column {
+                grid-template-columns:1fr;
+            }
+        }
+ 
+        @media(max-width:460px) {
+            .form-grid {
+                grid-template-columns:1fr;
+                gap:16px;
+            }
+ 
+            .form-group.full-width {
+                grid-column:auto;
+            }
+ 
+            .stats-grid {
+                gap:11px;
+            }
+ 
+            .stat-card {
+                padding:15px;
+            }
+ 
+            .stat-icon {
+                width:36px;
+                height:36px;
+            }
+ 
+            .stat-value {
+                font-size:21px;
+            }
+ 
+            .profile-actions .btn {
+                flex:1;
+            }
+ 
+            .form-footer {
+                align-items:flex-start;
+                flex-direction:column;
+            }
+ 
+            .form-buttons {
+                width:100%;
+            }
+ 
+            .form-buttons .btn {
+                flex:1;
+            }
+ 
+            .security-row {
+                flex-wrap:wrap;
+            }
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+<div class="app-layout">
+ 
+    <!-- SIDEBAR -->
+ 
+    <aside class="sidebar" id="sidebar">
+ 
+        <div class="brand">
+ 
+            <div class="brand-icon">
+                <i class="fa-solid fa-atom"></i>
+            </div>
+ 
+            <div class="brand-name">
+                EduVision AI
+                <span>LEARN • GROW • SUCCEED</span>
+            </div>
+ 
+            <button
+                class="icon-button mobile-close"
+                id="closeSidebar"
+                type="button"
+                aria-label="Close navigation">
+ 
+                <i class="fa-solid fa-xmark"></i>
+ 
+            </button>
+ 
+        </div>
+ 
+        <div class="nav-label">Workspace</div>
+ 
+        <nav class="nav-list">
+ 
+            <a class="nav-item" href="{{ url_for('dashboard_details') }}">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+ 
+            <a class="nav-item" href="{{ url_for('skill_gap_analyzer') }}">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Skill Gap Analyzer</span>
+            </a>
+ 
+            <a class="nav-item" href="{{ url_for('coding') }}">
+                <i class="fa-solid fa-code"></i>
+                <span>Coding Practice</span>
+            </a>
+ 
+            <a class="nav-item" href="{{ url_for('resume_builder') }}">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Resume Builder</span>
+            </a>
+ 
+            <a class="nav-item" href="{{ url_for('mock_interview') }}">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <span>Mock Interview</span>
+            </a>
+ 
+            <a class="nav-item" href="{{ url_for('notification') }}">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+ 
+            <div class="nav-label" style="margin-top:23px;">
+                Account
+            </div>
+ 
+            <a class="nav-item active" href="{{ url_for('profile_page') }}">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span>My Profile</span>
+            </a>
+ 
+        </nav>
+ 
+        <div class="sidebar-bottom">
+ 
+            <div class="help-card">
+ 
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+ 
+                <h4>Your future starts here</h4>
+ 
+                <p>
+                    Keep learning, improve your skills and move closer
+                    to your dream career.
+                </p>
+ 
+                <a href="{{ url_for('skill_gap_analyzer') }}">
+                    Explore your roadmap
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+ 
+            </div>
+ 
+        </div>
+ 
+    </aside>
+ 
+    <!-- MAIN CONTENT -->
+ 
+    <main class="main">
+ 
+        <!-- TOPBAR -->
+ 
+        <header class="topbar">
+ 
+            <div class="topbar-left">
+ 
+                <button
+                    class="icon-button mobile-menu"
+                    id="openSidebar"
+                    type="button"
+                    aria-label="Open navigation">
+ 
+                    <i class="fa-solid fa-bars"></i>
+ 
+                </button>
+ 
+                <div>
+ 
+                    <div class="breadcrumb">
+                        Workspace
+                        <span>/</span>
+                        Account
+                        <span>/</span>
+                        <span style="color:#d8b4fe;margin:0;">
+                            My Profile
+                        </span>
+                    </div>
+ 
+                    <h1 class="page-title">
+                        My <span class="gradient">Profile</span>
+                    </h1>
+ 
+                    <p class="page-subtitle">
+                        Your journey, your skills, your future.
+                        Everything about you in one place.
+                    </p>
+ 
+                </div>
+ 
+            </div>
+ 
+            <div class="top-actions">
+ 
+                <button
+                    class="icon-button"
+                    type="button"
+                    id="refreshProfile"
+                    title="Refresh profile"
+                    aria-label="Refresh profile">
+ 
+                    <i class="fa-solid fa-arrows-rotate"></i>
+ 
+                </button>
+ 
+                <div class="mini-avatar" id="miniAvatar">
+                    {{ (user_name or 'U')[:1]|upper }}
+                </div>
+ 
+            </div>
+ 
+        </header>
+ 
+        <!-- PROFILE HERO -->
+ 
+        <section class="glass-card profile-hero">
+ 
+            <div class="avatar-wrap">
+ 
+                <img
+                    class="profile-avatar"
+                    id="profileAvatar"
+                    alt="Profile photo"
+                    onerror="this.style.display='none';">
+ 
+                <button
+                    type="button"
+                    class="avatar-edit"
+                    id="changePhotoBtn"
+                    title="Choose profile photo"
+                    aria-label="Choose profile photo">
+ 
+                    <i class="fa-solid fa-camera"></i>
+ 
+                </button>
+ 
+                <input
+                    type="file"
+                    id="profilePhotoInput"
+                    name="photo"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    hidden>
+ 
+                <div class="photo-actions">
+ 
+                    <button
+                        class="btn btn-small"
+                        type="button"
+                        id="savePhotoBtn">
+ 
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Save Photo
+ 
+                    </button>
+ 
+                </div>
+ 
+                <p class="photo-help">
+                    JPG, PNG, WEBP or GIF. Maximum 5 MB.
+                </p>
+ 
+            </div>
+ 
+            <div class="profile-main-info">
+ 
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
+ 
+                    <h2 class="profile-name" id="displayName">
+                        {{ user_name or 'Your Name' }}
+                    </h2>
+ 
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        Account Active
+                    </span>
+ 
+                </div>
+ 
+                <p class="profile-role" id="profileDisplayCareer">
+                    EduVision AI Learner
+                </p>
+ 
+                <div class="profile-email">
+ 
+                    <i class="fa-regular fa-envelope"></i>
+ 
+                    <span id="displayEmail">
+                        {{ user_email or 'Loading account email...' }}
+                    </span>
+ 
+                </div>
+ 
+                <div class="profile-email">
+ 
+                    <i class="fa-solid fa-graduation-cap"></i>
+ 
+                    <span id="displayEducation">
+                        Education not added yet
+                    </span>
+ 
+                </div>
+ 
+            </div>
+ 
+            <div class="profile-actions">
+ 
+                <button
+                    class="btn btn-primary"
+                    type="button"
+                    id="editProfileBtn">
+ 
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    Edit Profile
+ 
+                </button>
+ 
+                <button
+                    class="btn"
+                    type="button"
+                    id="cancelEditBtn"
+                    hidden>
+ 
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancel
+ 
+                </button>
+ 
+            </div>
+ 
+        </section>
+ 
+        <!-- LEARNING STATISTICS -->
+ 
+        <section class="stats-grid">
+ 
+            <article class="glass-card stat-card">
+ 
+                <div class="stat-top">
+ 
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+ 
+                    <i class="fa-solid fa-arrow-trend-up"
+                       style="color:#a78bfa;"></i>
+ 
+                </div>
+ 
+                <p class="stat-label">Coding Progress</p>
+ 
+                <h3 class="stat-value" id="codingProgress">--</h3>
+ 
+                <p class="stat-caption">
+                    Your coding progress.
+                </p>
+ 
+            </article>
+ 
+            <article class="glass-card stat-card">
+ 
+                <div class="stat-top">
+ 
+                    <div class="stat-icon pink">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+ 
+                    <i class="fa-solid fa-bolt"
+                       style="color:#f472b6;"></i>
+ 
+                </div>
+ 
+                <p class="stat-label">Learning Streak</p>
+ 
+                <h3 class="stat-value" id="learningStreak">--</h3>
+ 
+                <p class="stat-caption">
+                    Your consecutive learning days.
+                </p>
+ 
+            </article>
+ 
+            <article class="glass-card stat-card">
+ 
+                <div class="stat-top">
+ 
+                    <div class="stat-icon cyan">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+ 
+                    <i class="fa-solid fa-hourglass-half"
+                       style="color:#67e8f9;"></i>
+ 
+                </div>
+ 
+                <p class="stat-label">Learning Time</p>
+ 
+                <h3 class="stat-value" id="learningHours">--</h3>
+ 
+                <p class="stat-caption">
+                    Your recorded learning time.
+                </p>
+ 
+            </article>
+ 
+            <article class="glass-card stat-card">
+ 
+                <div class="stat-top">
+ 
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+ 
+                    <i class="fa-solid fa-star"
+                       style="color:#6ee7b7;"></i>
+ 
+                </div>
+ 
+                <p class="stat-label">Learning Activities</p>
+ 
+                <h3 class="stat-value" id="courseCount">--</h3>
+ 
+                <p class="stat-caption">
+                    Your recorded learning activities.
+                </p>
+ 
+            </article>
+ 
+        </section>
+ 
+        <!-- CONTENT GRID -->
+ 
+        <div class="content-grid">
+ 
+            <div class="left-column">
+ 
+                <!-- PERSONAL INFORMATION -->
+ 
+                <section class="glass-card content-card">
+ 
+                    <div class="section-heading">
+ 
+                        <div>
+ 
+                            <h2>
+                                <i class="fa-regular fa-id-card"
+                                   style="color:#c4b5fd;margin-right:8px;"></i>
+ 
+                                Personal Information
+                            </h2>
+ 
+                            <p>
+                                Manage your personal and academic details.
+                            </p>
+ 
+                        </div>
+ 
+                    </div>
+ 
+                    <form id="profileForm" autocomplete="on">
+ 
+                        <div class="form-grid">
+ 
+                            <!-- NAME -->
+ 
+                            <div class="form-group">
+ 
+                                <label class="form-label"
+                                       for="profileNameInput">
+                                    Full Name
+                                </label>
+ 
+                                <div class="field-wrap">
+ 
+                                    <i class="fa-regular fa-user"></i>
+ 
+                                    <input
+                                        class="form-control"
+                                        id="profileNameInput"
+                                        name="name"
+                                        type="text"
+                                        maxlength="100"
+                                        placeholder="Enter your full name"
+                                        required
+                                        disabled>
+ 
+                                </div>
+ 
+                            </div>
+ 
+                            <!-- EMAIL -->
+ 
+                            <div class="form-group">
+ 
+                                <label class="form-label"
+                                       for="profileEmailInput">
+                                    Registered Email
+                                </label>
+ 
+                                <div class="field-wrap">
+ 
+                                    <i class="fa-regular fa-envelope"></i>
+ 
+                                    <input
+                                        class="form-control"
+                                        id="profileEmailInput"
+                                        name="email"
+                                        type="email"
+                                        readonly
+                                        disabled>
+ 
+                                </div>
+ 
+                                <p class="field-note">
+                                    Your registered email is read-only.
+                                </p>
+ 
+                            </div>
+ 
+                            <!-- PHONE -->
+ 
+                            <div class="form-group">
+ 
+                                <label class="form-label"
+                                       for="profilePhone">
+                                    Phone Number
+                                </label>
+ 
+                                <div class="field-wrap">
+ 
+                                    <i class="fa-solid fa-phone"></i>
+ 
+                                    <input
+                                        class="form-control"
+                                        id="profilePhone"
+                                        name="phone"
+                                        type="tel"
+                                        maxlength="20"
+                                        placeholder="Enter your phone number"
+                                        disabled>
+ 
+                                </div>
+ 
+                            </div>
+ 
+                            <!-- LOCATION -->
+ 
+                            <div class="form-group">
+ 
+                                <label class="form-label"
+                                       for="profileLocation">
+                                    Location
+                                </label>
+ 
+                                <div class="field-wrap">
+ 
+                                    <i class="fa-solid fa-location-dot"></i>
+ 
+                                    <input
+                                        class="form-control"
+                                        id="profileLocation"
+                                        name="location"
+                                        type="text"
+                                        maxlength="150"
+                                        placeholder="Enter your location"
+                                        disabled>
+ 
+                                </div>
+ 
+                            </div>
+ 
+                            <!-- EDUCATION -->
+ 
+                            <div class="form-group">
+ 
+                                <label class="form-label"
+                                       for="educationLevel">
+                                    Education Level
+                                </label>
+ 
+                                <div class="field-wrap">
+ 
+                                    <i class="fa-solid fa-graduation-cap"></i>
+ 
+                                    <select
+                                        class="form-control"
+                                        id="educationLevel"
+                                        name="education_level"
+                                        disabled>
+ 
+                                        <option value="">Select education</option>
+                                        <option value="High School">High School</option>
+                                        <option value="Diploma">Diploma</option>
+                                        <option value="Undergraduate">Undergraduate</option>
+                                        <option value="Graduate">Graduate</option>
+                                        <option value="Postgraduate">Postgraduate</option>
+                                        <option value="Self-taught">Self-taught</option>
+                                        <option value="Other">Other</option>
+ 
+                                    </select>
+ 
+                                </div>
+ 
+                            </div>
+ 
+                            <!-- FIELD OF STUDY -->
+ 
+                            <div class="form-group">
+ 
+                                <label class="form-label"
+                                       for="fieldOfStudy">
+                                    Field of Study
+                                </label>
+ 
+                                <div class="field-wrap">
+ 
+                                    <i class="fa-solid fa-book"></i>
+ 
+                                    <input
+                                        class="form-control"
+                                        id="fieldOfStudy"
+                                        name="field_of_study"
+                                        type="text"
+                                        maxlength="150"
+                                        placeholder="e.g. Computer Science"
+                                        disabled>
+ 
+                                </div>
+ 
+                            </div>
+ 
+                            <!-- EXPERIENCE -->
+ 
+                            <div class="form-group">
+ 
+                                <label class="form-label"
+                                       for="experienceLevel">
+                                    Experience Level
+                                </label>
+ 
+                                <div class="field-wrap">
+ 
+                                    <i class="fa-solid fa-briefcase"></i>
+ 
+                                    <select
+                                        class="form-control"
+                                        id="experienceLevel"
+                                        name="experience_level"
+                                        disabled>
+ 
+                                        <option value="">Select experience</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Fresher">Fresher</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Experienced">Experienced</option>
+                                        <option value="Professional">Professional</option>
+ 
+                                    </select>
+ 
+                                </div>
+ 
+                            </div>
+ 
+                            <!-- CAREER GOAL -->
+ 
+                            <div class="form-group">
+ 
+                                <label class="form-label"
+                                       for="careerGoal">
+                                    Target Career
+                                </label>
+ 
+                                <div class="field-wrap">
+ 
+                                    <i class="fa-solid fa-bullseye"></i>
+ 
+                                    <input
+                                        class="form-control"
+                                        id="careerGoal"
+                                        name="career_goal"
+                                        type="text"
+                                        maxlength="200"
+                                        placeholder="e.g. Software Engineer"
+                                        disabled>
+ 
+                                </div>
+ 
+                            </div>
+ 
+                            <!-- SKILLS -->
+ 
+                            <div class="form-group full-width">
+ 
+                                <label class="form-label"
+                                       for="profileSkillsInput">
+                                    My Skills
+                                </label>
+ 
+                                <textarea
+                                    class="form-control"
+                                    id="profileSkillsInput"
+                                    name="skills"
+                                    maxlength="2000"
+                                    placeholder="e.g. Python, Java, HTML, CSS, SQL"
+                                    disabled></textarea>
+ 
+                                <p class="field-note">
+                                    Separate your skills using commas.
+                                </p>
+ 
+                            </div>
+ 
+                            <!-- BIO -->
+ 
+                            <div class="form-group full-width">
+ 
+                                <label class="form-label" for="bio">
+                                    About Me
+                                </label>
+ 
+                                <textarea
+                                    class="form-control"
+                                    id="bio"
+                                    name="bio"
+                                    maxlength="1000"
+                                    placeholder="Write a little about yourself..."
+                                    disabled></textarea>
+ 
+                            </div>
+ 
+                        </div>
+ 
+                        <!-- SAVE FOOTER -->
+ 
+                        <div class="form-footer">
+ 
+                            <span
+                                class="save-message info"
+                                id="profileMessage"
+                                role="status"
+                                aria-live="polite">
+ 
+                                Loading your profile...
+ 
+                            </span>
+ 
+                            <div class="form-buttons">
+ 
+                                <button
+                                    class="btn"
+                                    type="button"
+                                    id="resetProfileBtn"
+                                    hidden>
+ 
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    Reset
+ 
+                                </button>
+ 
+                                <button
+                                    class="btn btn-primary"
+                                    type="submit"
+                                    id="saveProfileBtn"
+                                    hidden>
+ 
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Save Changes
+ 
+                                </button>
+ 
+                            </div>
+ 
+                        </div>
+ 
+                    </form>
+ 
+                </section>
+ 
+                <!-- SKILLS DISPLAY -->
+ 
+                <section class="glass-card content-card">
+ 
+                    <div class="section-heading">
+ 
+                        <div>
+ 
+                            <h2>
+                                <i class="fa-solid fa-wand-magic-sparkles"
+                                   style="color:#f9a8d4;margin-right:8px;"></i>
+ 
+                                My Skills
+                            </h2>
+ 
+                            <p>
+                                Your technical strengths and areas of interest.
+                            </p>
+ 
+                        </div>
+ 
+                    </div>
+ 
+                    <p class="skills-empty" id="skillsEmpty">
+                        Your saved skills will appear here.
+                    </p>
+ 
+                    <div class="skills-list" id="skillsList"></div>
+ 
+                    <div style="margin-top:21px;">
+ 
+                        <a href="{{ url_for('skill_gap_analyzer') }}"
+                           class="btn">
+ 
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Open Skill Gap Analyzer
+ 
+                        </a>
+ 
+                    </div>
+ 
+                </section>
+ 
+            </div>
+ 
+            <!-- RIGHT COLUMN -->
+ 
+            <div class="right-column">
+ 
+                <!-- CAREER JOURNEY -->
+ 
+                <section class="glass-card content-card career-card">
+ 
+                    <div class="career-symbol">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+ 
+                    <div class="section-heading" style="margin-bottom:0;">
+ 
+                        <div>
+ 
+                            <h2>Your Career Journey</h2>
+ 
+                            <p>
+                                A little progress every day adds up.
+                            </p>
+ 
+                        </div>
+ 
+                    </div>
+ 
+                    <div style="margin-top:18px;">
+ 
+                        <div class="career-detail">
+ 
+                            <span>Target career</span>
+ 
+                            <strong id="displayCareerGoal">
+                                Not set
+                            </strong>
+ 
+                        </div>
+ 
+                        <div class="career-detail">
+ 
+                            <span>Education</span>
+ 
+                            <strong id="displayEducationDetail">
+                                Not set
+                            </strong>
+ 
+                        </div>
+ 
+                        <div class="career-detail">
+ 
+                            <span>Field of study</span>
+ 
+                            <strong id="displayFieldOfStudy">
+                                Not set
+                            </strong>
+ 
+                        </div>
+ 
+                    </div>
+ 
+                    <a href="{{ url_for('skill_gap_analyzer') }}"
+                       class="btn btn-primary"
+                       style="width:100%;margin-top:20px;">
+ 
+                        Build My Learning Roadmap
+                        <i class="fa-solid fa-arrow-right"></i>
+ 
+                    </a>
+ 
+                </section>
+ 
+                <!-- ACCOUNT SECURITY -->
+ 
+                <section class="glass-card content-card">
+ 
+                    <div class="section-heading">
+ 
+                        <div>
+ 
+                            <h2>
+                                <i class="fa-solid fa-shield-halved"
+                                   style="color:#6ee7b7;margin-right:8px;"></i>
+ 
+                                Account Security
+                            </h2>
+ 
+                            <p>
+                                Keep your account secure.
+                            </p>
+ 
+                        </div>
+ 
+                    </div>
+ 
+                    <div class="security-row">
+ 
+                        <div class="security-icon">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+ 
+                        <div class="security-info">
+ 
+                            <h4>Password</h4>
+ 
+                            <p>
+                                Manage your account password.
+                            </p>
+ 
+                        </div>
+ 
+                        <button
+                            class="btn btn-small"
+                            type="button"
+                            id="changePasswordButton">
+ 
+                            Change
+ 
+                        </button>
+ 
+                    </div>
+ 
+                    <div class="security-row">
+ 
+                        <div class="security-icon">
+                            <i class="fa-solid fa-envelope-circle-check"></i>
+                        </div>
+ 
+                        <div class="security-info">
+ 
+                            <h4>Email Address</h4>
+ 
+                            <p id="securityEmail">
+                                Your registered account email.
+                            </p>
+ 
+                        </div>
+ 
+                        <span class="status-pill">
+                            Registered
+                        </span>
+ 
+                    </div>
+ 
+                    <div class="security-note">
+ 
+                        <i class="fa-solid fa-circle-info"></i>
+ 
+                        Profile information is saved through your
+                        authenticated EduVision AI account.
+ 
+                    </div>
+ 
+                </section>
+ 
+            </div>
+ 
+        </div>
+ 
+        <!-- FOOTER -->
+ 
+        <footer class="page-footer">
+ 
+            <p>
+                Made with <span style="color:#f472b6;">♥</span>
+                by EduVision AI
+            </p>
+ 
+            <p>Learn • Grow • Succeed</p>
+ 
+        </footer>
+ 
+    </main>
+ 
+</div>
+ 
+<!-- PROFILE TOAST -->
+ 
+<div
+    class="toast"
+    id="profileToast"
+    role="status"
+    aria-live="polite"
+    hidden>
+</div>
+ 
+<!-- PROFILE JAVASCRIPT -->
+ 
+<script src="{{ url_for('static', filename='js/profile.js') }}" defer></script>
+ 
+<!-- PROFILE PHOTO SELECTION PREVIEW FIX -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+ 
+    const photoInput = document.getElementById("profilePhotoInput");
+    const photoPreview = document.getElementById("profileAvatar");
+ 
+    if (!photoInput || !photoPreview) return;
+ 
+    let temporaryPhotoUrl = null;
+ 
+    photoInput.addEventListener("change", () => {
+ 
+        const selectedFile = photoInput.files && photoInput.files[0];
+ 
+        if (!selectedFile) return;
+ 
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
+        ];
+ 
+        if (!allowedTypes.includes(selectedFile.type)) {
+            alert("Please select a JPG, PNG, WEBP or GIF image.");
+            photoInput.value = "";
+            return;
+        }
+ 
+        if (selectedFile.size > 5 * 1024 * 1024) {
+            alert("Your profile photo must be smaller than 5 MB.");
+            photoInput.value = "";
+            return;
+        }
+ 
+        if (temporaryPhotoUrl) {
+            URL.revokeObjectURL(temporaryPhotoUrl);
+        }
+ 
+        temporaryPhotoUrl = URL.createObjectURL(selectedFile);
+ 
+        // Display the selected image immediately as a local preview.
+        photoPreview.hidden = false;
+        photoPreview.style.display = "block";
+        photoPreview.src = temporaryPhotoUrl;
+ 
+    });
+ 
+});
+</script>
+ 
+<!-- MOBILE SIDEBAR -->
+ 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+ 
+    const sidebar = document.getElementById("sidebar");
+    const openButton = document.getElementById("openSidebar");
+    const closeButton = document.getElementById("closeSidebar");
+ 
+    openButton?.addEventListener("click", () => {
+        sidebar?.classList.add("open");
+    });
+ 
+    closeButton?.addEventListener("click", () => {
+        sidebar?.classList.remove("open");
+    });
+ 
+    document.addEventListener("keydown", event => {
+ 
+        if (event.key === "Escape") {
+            sidebar?.classList.remove("open");
+        }
+ 
+    });
+ 
+    document.addEventListener("click", event => {
+ 
+        if (window.innerWidth > 760 || !sidebar) {
+            return;
+        }
+ 
+        if (
+            !sidebar.contains(event.target) &&
+            !openButton?.contains(event.target)
+        ) {
+            sidebar.classList.remove("open");
+        }
+ 
+    });
+ 
+});
+</script>
+ 
+</body>
+</html>

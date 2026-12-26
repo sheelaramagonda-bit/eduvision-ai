@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030b1c">
+    <title>Mock Interview | EduVision AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/interview.css') }}">
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <a href="{{ url_for('dashboard_details') }}" class="brand">
+            <span class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></span>
+            <span class="brand-name">EduVision <span>AI</span></span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item" href="{{ url_for('dashboard_details') }}">
+                <i class="fa-solid fa-house"></i><span>Dashboard</span>
+            </a>
+
+            <a class="nav-item" href="{{ url_for('skill_gap_analyzer') }}">
+                <i class="fa-solid fa-chart-pie"></i><span>Skill Gap Analyzer</span>
+            </a>
+
+            <a class="nav-item" href="{{ url_for('coding') }}">
+                <i class="fa-solid fa-code"></i><span>Coding Practice</span>
+            </a>
+
+            <a class="nav-item" href="{{ url_for('resume') }}">
+                <i class="fa-solid fa-file-lines"></i><span>Resume Builder</span>
+            </a>
+
+            
+<a class="nav-item active" href="{{ url_for('interview') }}">
+    <i class="fa-solid fa-microphone-lines"></i>
+    <span>Mock Interview</span>
+</a>
+
+            
+
+            <a class="nav-item" href="{{ url_for('notification') }}">
+                <i class="fa-regular fa-bell"></i><span>Notifications</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-promo-icon"><i class="fa-solid fa-sparkles"></i></div>
+            <h4>Build your future</h4>
+            <p>Practice today.<br>Get hired tomorrow.</p>
+            <div class="promo-glow"></div>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN AREA ================= -->
+    <main class="main-area">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <button class="icon-button mobile-menu" id="menuToggle"
+                    aria-label="Open navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="topbar-left">
+                <span class="topbar-context">CAREER PREPARATION</span>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button notification-button"
+                        id="notificationButton" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile-menu">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="profile-info">
+                        <span class="profile-name">
+                            {{ session.get('user_name', 'Student') }}
+                        </span>
+                        <span class="profile-role">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-chevron"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- ================= HOME SCREEN ================= -->
+            <section class="screen active" id="homeScreen">
+
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="eyebrow">
+                            <i class="fa-solid fa-star"></i>
+                            CAREER PREPARATION
+                        </div>
+
+                        <h1>Mock Interview</h1>
+
+                        <p class="hero-description">
+                            Build confidence. Improve your skills.<br>
+                            Get ready for your dream job with AI-powered
+                            interview practice.
+                        </p>
+
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <span class="hero-stat-icon purple">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </span>
+                                <div>
+                                    <strong>Practice</strong>
+                                    <small>At your own pace</small>
+                                </div>
+                            </div>
+
+                            <div class="hero-stat">
+                                <span class="hero-stat-icon cyan">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </span>
+                                <div>
+                                    <strong>Improve</strong>
+                                    <small>Track your growth</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CSS-illustrated AI robot -->
+                    <div class="hero-robot-area" aria-label="AI interview robot">
+                        <div class="robot-orbit orbit-one"></div>
+                        <div class="robot-orbit orbit-two"></div>
+                        <div class="robot-platform"></div>
+
+                        <div class="robot-message message-one">
+                            <i class="fa-solid fa-wave-square"></i>
+                        </div>
+
+                        <div class="robot-message message-two">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+
+                        <div class="robot">
+                            <div class="robot-antenna"></div>
+                            <div class="robot-head">
+                                <div class="robot-ear ear-left"></div>
+                                <div class="robot-ear ear-right"></div>
+                                <div class="robot-face">
+                                    <div class="robot-eyes">
+                                        <span></span><span></span>
+                                    </div>
+                                    <div class="robot-smile"></div>
+                                </div>
+                            </div>
+                            <div class="robot-neck"></div>
+                            <div class="robot-body">
+                                <div class="robot-chest-light"></div>
+                                <div class="robot-arm arm-left"></div>
+                                <div class="robot-arm arm-right"></div>
+                            </div>
+                        </div>
+
+                        <div class="robot-caption">
+                            <span class="live-indicator"></span>
+                            YOUR AI INTERVIEWER
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CHOOSE YOUR EXPERIENCE</span>
+                        <h2>How would you like to practice?</h2>
+                        <p>Select a practice mode that matches your preparation goals.</p>
+                    </div>
+                </div>
+
+                <div class="mode-grid">
+
+                    <!-- MCQ CARD -->
+                    <article class="mode-card mcq-card">
+                        <div class="mode-card-top">
+                            <div class="mode-icon">
+                                <i class="fa-regular fa-clipboard"></i>
+                            </div>
+                            <span class="mode-tag">KNOWLEDGE TEST</span>
+                        </div>
+
+                        <h3>MCQ Practice</h3>
+
+                        <p>
+                            Test your knowledge with role-based multiple-choice
+                            questions, timed sessions and detailed explanations.
+                        </p>
+
+                        <div class="mode-features">
+                            <span><i class="fa-solid fa-circle-check"></i> Multiple technologies</span>
+                            <span><i class="fa-solid fa-circle-check"></i> Instant answer explanations</span>
+                            <span><i class="fa-solid fa-circle-check"></i> Performance tracking</span>
+                        </div>
+
+                        <button class="primary-button full-button" id="openMcqSetup">
+                            Start MCQ Practice
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </article>
+
+                    <!-- LIVE INTERVIEW CARD -->
+                    <article class="mode-card live-card">
+                        <div class="mode-card-top">
+                            <div class="mode-icon">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                            </div>
+                            <span class="mode-tag live-tag">
+                                AI-POWERED
+                            </span>
+                        </div>
+
+                        <h3>Live AI Interview</h3>
+
+                        <p>
+                            Have a realistic interview conversation with your AI
+                            interviewer and receive personalized feedback.
+                        </p>
+
+                        <div class="mode-features">
+                            <span><i class="fa-solid fa-circle-check"></i> Real-world interview questions</span>
+                            <span><i class="fa-solid fa-circle-check"></i> Voice or text answers</span>
+                            <span><i class="fa-solid fa-circle-check"></i> Personalized feedback</span>
+                        </div>
+
+                        <button class="secondary-button full-button" id="openLiveSetup">
+                            Start AI Interview
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </article>
+                </div>
+
+                <!-- FEATURE STRIP -->
+                <div class="feature-strip">
+                    <div class="feature-item">
+                        <span class="feature-icon purple">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </span>
+                        <div>
+                            <strong>Role-Based Questions</strong>
+                            <small>Practice for your target career</small>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon cyan">
+                            <i class="fa-solid fa-comments"></i>
+                        </span>
+                        <div>
+                            <strong>Real-time Feedback</strong>
+                            <small>Learn from every answer</small>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon pink">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </span>
+                        <div>
+                            <strong>Performance Tracking</strong>
+                            <small>Monitor your improvement</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECENT INTERVIEW SESSIONS -->
+                <section class="recent-section">
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <span class="section-kicker">YOUR ACTIVITY</span>
+                            <h2>Recent interview sessions</h2>
+                        </div>
+                        <button class="text-button" id="viewAllSessions">
+                            View all <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="recent-list" id="recentSessions">
+                        <div class="empty-state">
+                            <span class="empty-icon">
+                                <i class="fa-regular fa-folder-open"></i>
+                            </span>
+                            <strong>Your interview journey starts here</strong>
+                            <p>Complete your first session to see your results here.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ================= MCQ SETUP SCREEN ================= -->
+            <section class="screen" id="mcqSetupScreen">
+                <div class="screen-heading">
+                    <button class="back-button" data-screen="homeScreen"
+                            aria-label="Go back">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h1>MCQ Practice</h1>
+                        <p>Customize your practice session before you begin.</p>
+                    </div>
+                </div>
+
+                <div class="setup-layout">
+                    <div class="panel setup-panel">
+                        <div class="panel-heading">
+                            <span class="panel-icon"><i class="fa-solid fa-sliders"></i></span>
+                            <div>
+                                <h3>Practice configuration</h3>
+                                <p>Choose your preferred interview settings.</p>
+                            </div>
+                        </div>
+
+                        <form id="mcqSetupForm">
+                            <div class="form-group">
+                                <label for="mcqRole">Target role</label>
+                                <select id="mcqRole" required>
+                                    <option value="Full Stack Developer">Full Stack Developer</option>
+                                    <option value="Frontend Developer">Frontend Developer</option>
+                                    <option value="Backend Developer">Backend Developer</option>
+                                    <option value="Python Developer">Python Developer</option>
+                                    <option value="Java Developer">Java Developer</option>
+                                    <option value="Data Analyst">Data Analyst</option>
+                                    <option value="Data Scientist">Data Scientist</option>
+                                    <option value="UI/UX Designer">UI/UX Designer</option>
+                                    <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mcqTopic">Technology / topic</label>
+                                <select id="mcqTopic" required>
+                                    <option value="Mixed">Mixed technologies</option>
+                                    <option value="HTML">HTML</option>
+                                    <option value="CSS">CSS</option>
+                                    <option value="JavaScript">JavaScript</option>
+                                    <option value="Python">Python</option>
+                                    <option value="Java">Java</option>
+                                    <option value="SQL">SQL</option>
+                                    <option value="React">React</option>
+                                    <option value="Flask">Flask</option>
+                                    <option value="Data Structures">Data Structures</option>
+                                    <option value="DBMS">DBMS</option>
+                                    <option value="OOP">Object-Oriented Programming</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Difficulty level</label>
+                                <div class="choice-grid" id="difficultyChoices">
+                                    <label class="choice-option">
+                                        <input type="radio" name="difficulty" value="Easy">
+                                        <span><i class="fa-solid fa-seedling"></i> Beginner</span>
+                                    </label>
+                                    <label class="choice-option selected">
+                                        <input type="radio" name="difficulty" value="Medium" checked>
+                                        <span><i class="fa-solid fa-bolt"></i> Intermediate</span>
+                                    </label>
+                                    <label class="choice-option">
+                                        <input type="radio" name="difficulty" value="Hard">
+                                        <span><i class="fa-solid fa-fire"></i> Advanced</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mcqQuestionCount">Number of questions</label>
+                                    <select id="mcqQuestionCount">
+                                        <option value="5">5 questions</option>
+                                        <option value="10" selected>10 questions</option>
+                                        <option value="15">15 questions</option>
+                                        <option value="20">20 questions</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="mcqTimeLimit">Time limit</label>
+                                    <select id="mcqTimeLimit">
+                                        <option value="5">5 minutes</option>
+                                        <option value="10" selected>10 minutes</option>
+                                        <option value="15">15 minutes</option>
+                                        <option value="20">20 minutes</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setup-note">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <p>
+                                    Read each question carefully. Review explanations
+                                    after answering to strengthen your understanding.
+                                </p>
+                            </div>
+
+                            <button type="submit" class="primary-button full-button">
+                                Begin Practice <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <aside class="panel preparation-panel">
+                        <div class="preparation-art">
+                            <div class="preparation-circle">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                        </div>
+                        <h3>Prepare with purpose</h3>
+                        <p>Make every question count.</p>
+
+                        <div class="preparation-tip">
+                            <i class="fa-solid fa-clock"></i>
+                            <div><strong>Manage your time</strong><span>Keep a steady pace.</span></div>
+                        </div>
+                        <div class="preparation-tip">
+                            <i class="fa-solid fa-book-open"></i>
+                            <div><strong>Understand concepts</strong><span>Learn from explanations.</span></div>
+                        </div>
+                        <div class="preparation-tip">
+                            <i class="fa-solid fa-chart-simple"></i>
+                            <div><strong>Review your results</strong><span>Identify areas to improve.</span></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ================= MCQ PRACTICE SCREEN ================= -->
+            <section class="screen" id="mcqScreen">
+                <div class="screen-heading mcq-page-heading">
+                    <button class="back-button" id="exitMcq" aria-label="Exit practice">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+
+                    <div>
+                        <h1>MCQ Practice</h1>
+                        <p>Sharpen your skills with interview questions.</p>
+                    </div>
+
+                    <div class="heading-role">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span id="activeMcqRole">Full Stack Developer</span>
+                    </div>
+                </div>
+
+                <div class="mcq-workspace">
+                    <div class="panel question-panel">
+                        <div class="question-topline">
+                            <span id="questionCounter">Question 1 of 10</span>
+                            <span class="timer-display" id="mcqTimer">
+                                <i class="fa-regular fa-clock"></i> 10:00
+                            </span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" id="mcqProgress"></div>
+                        </div>
+
+                        <div class="question-meta">
+                            <span class="topic-pill" id="activeMcqTopic">Mixed technologies</span>
+                            <span class="difficulty-pill" id="activeMcqDifficulty">Intermediate</span>
+                        </div>
+
+                        <h2 id="questionText">Your question will appear here.</h2>
+
+                        <div class="answer-options" id="answerOptions">
+                            <!-- Populated by interview.js -->
+                        </div>
+
+                        <div class="answer-feedback" id="answerFeedback" hidden>
+                            <div class="feedback-title" id="answerFeedbackTitle"></div>
+                            <p id="answerExplanation"></p>
+                            <div class="example-box" id="answerExample" hidden></div>
+                        </div>
+
+                        <div class="question-actions">
+                            <button class="outline-button" id="previousQuestion">
+                                <i class="fa-solid fa-arrow-left"></i> Previous
+                            </button>
+                            <button class="primary-button" id="nextQuestion">
+                                Next Question <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button class="primary-button" id="finishMcq" hidden>
+                                Finish Practice <i class="fa-solid fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <aside class="mcq-sidebar">
+                        <div class="panel score-panel">
+                            <div class="score-overview">
+                                <div class="score-ring" id="mcqScoreRing">
+                                    <div class="score-ring-inner">
+                                        <strong id="mcqScorePercent">0%</strong>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span>Current score</span>
+                                    <strong id="mcqScore">0 / 10</strong>
+                                </div>
+                            </div>
+
+                            <div class="score-divider"></div>
+
+                            <div class="score-line">
+                                <span><i class="fa-solid fa-circle-check correct-color"></i> Correct</span>
+                                <strong id="correctCount">0</strong>
+                            </div>
+                            <div class="score-line">
+                                <span><i class="fa-solid fa-circle-xmark wrong-color"></i> Wrong</span>
+                                <strong id="wrongCount">0</strong>
+                            </div>
+                            <div class="score-line">
+                                <span><i class="fa-solid fa-circle-minus skipped-color"></i> Skipped</span>
+                                <strong id="skippedCount">0</strong>
+                            </div>
+                        </div>
+
+                        <div class="panel quick-nav-panel">
+                            <h3>Quick navigation</h3>
+                            <p>Jump to a question.</p>
+                            <div class="question-number-grid" id="questionNumberGrid">
+                                <!-- Populated by interview.js -->
+                            </div>
+                            <div class="legend">
+                                <span><i class="legend-dot answered-dot"></i> Answered</span>
+                                <span><i class="legend-dot current-dot"></i> Current</span>
+                            </div>
+                        </div>
+
+                        <div class="panel session-tip">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <div>
+                                <strong>Stay focused</strong>
+                                <p>Review the explanation after submitting an answer.</p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ================= LIVE INTERVIEW SETUP ================= -->
+            <section class="screen" id="liveSetupScreen">
+                <div class="screen-heading">
+                    <button class="back-button" data-screen="homeScreen"
+                            aria-label="Go back">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h1>Live AI Interview</h1>
+                        <p>Get ready for a personalized interview conversation.</p>
+                    </div>
+                </div>
+
+                <div class="setup-layout live-setup-layout">
+                    <div class="panel setup-panel">
+                        <div class="panel-heading">
+                            <span class="panel-icon live-panel-icon">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                            </span>
+                            <div>
+                                <h3>Interview preferences</h3>
+                                <p>Configure the interview to match your career goals.</p>
+                            </div>
+                        </div>
+
+                        <form id="liveSetupForm">
+                            <div class="form-group">
+                                <label for="liveRole">Target job role</label>
+                                <select id="liveRole" required>
+                                    <option value="Full Stack Developer">Full Stack Developer</option>
+                                    <option value="Frontend Developer">Frontend Developer</option>
+                                    <option value="Backend Developer">Backend Developer</option>
+                                    <option value="Python Developer">Python Developer</option>
+                                    <option value="Java Developer">Java Developer</option>
+                                    <option value="Data Analyst">Data Analyst</option>
+                                    <option value="Data Scientist">Data Scientist</option>
+                                    <option value="UI/UX Designer">UI/UX Designer</option>
+                                    <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="liveInterviewType">Interview type</label>
+                                <select id="liveInterviewType">
+                                    <option value="Technical">Technical Interview</option>
+                                    <option value="HR">HR / Behavioral Interview</option>
+                                    <option value="Mixed">Mixed Interview</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="liveExperience">Experience level</label>
+                                <select id="liveExperience">
+                                    <option value="Fresher">Fresher / Student</option>
+                                    <option value="Entry Level">Entry Level</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Experienced">Experienced</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="liveQuestionCount">Interview length</label>
+                                <select id="liveQuestionCount">
+                                    <option value="5">Quick practice · 5 questions</option>
+                                    <option value="8" selected>Standard interview · 8 questions</option>
+                                    <option value="10">Extended interview · 10 questions</option>
+                                </select>
+                            </div>
+
+                            <div class="voice-settings">
+                                <div class="voice-setting-copy">
+                                    <span class="voice-setting-icon">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </span>
+                                    <div>
+                                        <strong>Spoken questions</strong>
+                                        <p>Let the interviewer read questions aloud.</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch" for="enableSpeech">
+                                    <input type="checkbox" id="enableSpeech" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setup-note">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <p>
+                                    Allow microphone access when prompted to answer
+                                    by voice. You can also type your answers anytime.
+                                </p>
+                            </div>
+
+                            <button type="submit" class="secondary-button full-button">
+                                Enter Interview Room
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <aside class="panel live-preview-panel">
+                        <div class="live-preview-glow"></div>
+                        <div class="mini-robot">
+                            <div class="mini-robot-head">
+                                <span></span><span></span>
+                            </div>
+                            <div class="mini-robot-body"></div>
+                        </div>
+                        <span class="live-preview-badge">
+                            <span class="live-indicator"></span> AI INTERVIEWER
+                        </span>
+                        <h3>Meet your interview partner</h3>
+                        <p>
+                            Practice answering questions, explain your thought
+                            process and learn how to communicate with confidence.
+                        </p>
+                        <div class="preview-divider"></div>
+                        <div class="preview-check">
+                            <i class="fa-solid fa-check-circle"></i>
+                            Role-specific questions
+                        </div>
+                        <div class="preview-check">
+                            <i class="fa-solid fa-check-circle"></i>
+                            Follow-up questions
+                        </div>
+                        <div class="preview-check">
+                            <i class="fa-solid fa-check-circle"></i>
+                            Feedback and improvement tips
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ================= LIVE INTERVIEW ROOM ================= -->
+            <section class="screen" id="liveScreen">
+                <div class="screen-heading live-room-heading">
+                    <button class="back-button" id="exitLive" aria-label="Exit interview">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+
+                    <div>
+                        <h1>Live AI Interview</h1>
+                        <p>Answer naturally. Think clearly. Grow with every question.</p>
+                    </div>
+
+                    <div class="live-room-status">
+                        <span class="live-indicator"></span>
+                        INTERVIEW IN PROGRESS
+                    </div>
+                </div>
+
+                <div class="live-workspace">
+                    <!-- Conversation -->
+                    <div class="panel conversation-panel">
+                        <div class="conversation-header">
+                            <div class="interviewer-identity">
+                                <div class="interviewer-avatar">
+                                    <div class="avatar-robot-face">
+                                        <span></span><span></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <strong>EduVision AI</strong>
+                                    <span><i class="online-dot"></i> Your AI interviewer</span>
+                                </div>
+                            </div>
+
+                            <div class="conversation-header-actions">
+                                <span class="question-count-label" id="liveQuestionCounter">
+                                    Question 1 of 8
+                                </span>
+                                <button class="icon-button" id="repeatQuestion"
+                                        title="Repeat question" aria-label="Repeat question">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="conversation-messages" id="conversationMessages"
+                             aria-live="polite">
+                            <!-- Messages inserted by interview.js -->
+                        </div>
+
+                        <div class="typing-indicator" id="typingIndicator" hidden>
+                            <span></span><span></span><span></span>
+                            <small>AI interviewer is thinking...</small>
+                        </div>
+
+                        <div class="speech-status" id="speechStatus" aria-live="polite">
+                            <i class="fa-solid fa-circle-info"></i>
+                            You can type your answer or use the microphone.
+                        </div>
+
+                        <form class="chat-composer" id="liveAnswerForm">
+                            <button type="button" class="mic-button" id="micButton"
+                                    title="Answer using your voice" aria-label="Start voice answer">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+
+                            <label class="visually-hidden" for="liveAnswerInput">
+                                Your interview answer
+                            </label>
+                            <textarea id="liveAnswerInput" rows="1"
+                                      placeholder="Type your answer here..."
+                                      required></textarea>
+
+                            <button type="submit" class="send-button"
+                                    id="sendAnswerButton" aria-label="Send answer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+
+                        <div class="composer-footer">
+                            <span><i class="fa-solid fa-keyboard"></i> Text answers are always available</span>
+                            <span id="speechSupportLabel">Checking voice support...</span>
+                        </div>
+                    </div>
+
+                    <!-- Interview insights -->
+                    <aside class="live-insights">
+                        <div class="panel interview-progress-panel">
+                            <div class="insight-heading">
+                                <span class="insight-icon purple">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </span>
+                                <h3>Interview progress</h3>
+                            </div>
+
+                            <div class="progress-numbers">
+                                <strong id="liveProgressCount">1 / 8</strong>
+                                <span id="liveProgressPercent">12%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill live-progress-fill" id="liveProgressBar"></div>
+                            </div>
+
+                            <div class="role-summary">
+                                <span>Target role</span>
+                                <strong id="liveActiveRole">Full Stack Developer</strong>
+                            </div>
+                            <div class="role-summary">
+                                <span>Interview type</span>
+                                <strong id="liveActiveType">Technical</strong>
+                            </div>
+                        </div>
+
+                        <div class="panel feedback-panel">
+                            <div class="insight-heading">
+                                <span class="insight-icon cyan">
+                                    <i class="fa-solid fa-chart-simple"></i>
+                                </span>
+                                <h3>Answer feedback</h3>
+                            </div>
+
+                            <p class="panel-subtitle">
+                                Your feedback updates as you respond.
+                            </p>
+
+                            <div class="feedback-metric">
+                                <div class="metric-copy">
+                                    <span>Communication</span>
+                                    <strong id="communicationScore">--</strong>
+                                </div>
+                                <div class="metric-track">
+                                    <div id="communicationBar"></div>
+                                </div>
+                            </div>
+
+                            <div class="feedback-metric">
+                                <div class="metric-copy">
+                                    <span>Answer relevance</span>
+                                    <strong id="relevanceScore">--</strong>
+                                </div>
+                                <div class="metric-track">
+                                    <div id="relevanceBar"></div>
+                                </div>
+                            </div>
+
+                            <div class="feedback-metric">
+                                <div class="metric-copy">
+                                    <span>Technical clarity</span>
+                                    <strong id="technicalScore">--</strong>
+                                </div>
+                                <div class="metric-track">
+                                    <div id="technicalBar"></div>
+                                </div>
+                            </div>
+
+                            <div class="feedback-placeholder" id="feedbackPlaceholder">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                Feedback will appear after your first answer.
+                            </div>
+
+                            <div id="liveFeedbackText" class="live-feedback-text" hidden></div>
+                        </div>
+
+                        <div class="panel interview-tips-panel">
+                            <div class="insight-heading">
+                                <span class="insight-icon gold">
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                </span>
+                                <h3>Interview tips</h3>
+                            </div>
+                            <ul>
+                                <li>Be clear and concise.</li>
+                                <li>Use examples from projects.</li>
+                                <li>Explain why, not just what.</li>
+                                <li>Structure answers logically.</li>
+                            </ul>
+                        </div>
+
+                        <button class="end-interview-button" id="endLiveInterview">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                            Finish Interview
+                        </button>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ================= MCQ RESULTS SCREEN ================= -->
+            <section class="screen" id="mcqResultsScreen">
+                <div class="results-layout">
+                    <div class="panel results-main-panel">
+                        <div class="results-hero">
+                            <div class="trophy-orbit">
+                                <div class="trophy-circle">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <span class="confetti confetti-one"></span>
+                                <span class="confetti confetti-two"></span>
+                                <span class="confetti confetti-three"></span>
+                                <span class="confetti confetti-four"></span>
+                            </div>
+                            <span class="section-kicker">SESSION COMPLETED</span>
+                            <h1 id="mcqResultTitle">Practice Complete!</h1>
+                            <p>Here is your performance summary.</p>
+                        </div>
+
+                        <div class="result-metrics-grid">
+                            <div class="result-metric-card">
+                                <div class="result-score-ring" id="finalMcqRing">
+                                    <span id="finalMcqPercent">0%</span>
+                                </div>
+                                <strong>Overall score</strong>
+                            </div>
+
+                            <div class="result-metric-card">
+                                <i class="fa-solid fa-circle-check result-metric-icon green"></i>
+                                <strong id="finalCorrect">0 / 10</strong>
+                                <span>Correct answers</span>
+                            </div>
+
+                            <div class="result-metric-card">
+                                <i class="fa-solid fa-list-check result-metric-icon purple-text"></i>
+                                <strong id="finalAttempted">0</strong>
+                                <span>Questions attempted</span>
+                            </div>
+                        </div>
+
+                        <div class="result-detail-grid">
+                            <div class="result-detail-card strengths-card">
+                                <h3><i class="fa-solid fa-circle-check"></i> What went well</h3>
+                                <div id="mcqStrengths">
+                                    <p>Complete the session to see your strengths.</p>
+                                </div>
+                            </div>
+
+                            <div class="result-detail-card improvements-card">
+                                <h3><i class="fa-solid fa-bullseye"></i> Areas to improve</h3>
+                                <div id="mcqImprovements">
+                                    <p>Your topic-wise recommendations will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-action-row">
+                            <button class="outline-button" id="reviewMcqAnswers">
+                                <i class="fa-solid fa-book-open"></i> Review Answers
+                            </button>
+                            <button class="primary-button" id="retryMcq">
+                                Practice Again <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <aside class="results-side-column">
+                        <div class="panel result-summary-panel">
+                            <span class="section-kicker">SESSION SUMMARY</span>
+                            <h3 id="mcqResultRole">Full Stack Developer</h3>
+                            <div class="summary-row">
+                                <span>Topic</span><strong id="mcqResultTopic">Mixed</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Difficulty</span><strong id="mcqResultDifficulty">Intermediate</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Time used</span><strong id="mcqResultTime">--</strong>
+                            </div>
+                        </div>
+
+                        <div class="panel result-next-step">
+                            <span class="next-step-icon"><i class="fa-solid fa-rocket"></i></span>
+                            <h3>Keep moving forward</h3>
+                            <p>Practice consistently to build confidence for real interviews.</p>
+                            <button class="text-button" id="startLiveFromMcq">
+                                Try Live AI Interview <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ================= LIVE INTERVIEW RESULTS ================= -->
+            <section class="screen" id="liveResultsScreen">
+                <div class="results-layout">
+                    <div class="panel results-main-panel">
+                        <div class="results-hero">
+                            <div class="trophy-orbit">
+                                <div class="trophy-circle">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <span class="confetti confetti-one"></span>
+                                <span class="confetti confetti-two"></span>
+                                <span class="confetti confetti-three"></span>
+                                <span class="confetti confetti-four"></span>
+                            </div>
+                            <span class="section-kicker">INTERVIEW COMPLETED</span>
+                            <h1>Interview Complete!</h1>
+                            <p>Review your performance and plan your next step.</p>
+                        </div>
+
+                        <div class="result-metrics-grid">
+                            <div class="result-metric-card">
+                                <div class="result-score-ring" id="liveFinalRing">
+                                    <span id="liveFinalPercent">0%</span>
+                                </div>
+                                <strong>Overall score</strong>
+                            </div>
+
+                            <div class="result-metric-card">
+                                <i class="fa-solid fa-comments result-metric-icon purple-text"></i>
+                                <strong id="liveFinalAnswered">0</strong>
+                                <span>Answers submitted</span>
+                            </div>
+
+                            <div class="result-metric-card">
+                                <i class="fa-solid fa-list-check result-metric-icon cyan-text"></i>
+                                <strong id="liveFinalQuestions">0</strong>
+                                <span>Questions completed</span>
+                            </div>
+                        </div>
+
+                        <div class="result-detail-grid">
+                            <div class="result-detail-card strengths-card">
+                                <h3><i class="fa-solid fa-circle-check"></i> Strengths</h3>
+                                <div id="liveStrengths">
+                                    <p>Your strengths will appear here.</p>
+                                </div>
+                            </div>
+
+                            <div class="result-detail-card improvements-card">
+                                <h3><i class="fa-solid fa-bullseye"></i> Areas to improve</h3>
+                                <div id="liveImprovements">
+                                    <p>Your improvement suggestions will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel detailed-feedback-panel">
+                            <h3><i class="fa-solid fa-file-lines"></i> Interview feedback report</h3>
+                            <div id="liveFinalReport">
+                                <p>Your interview report will appear here when the session is completed.</p>
+                            </div>
+                        </div>
+
+                        <div class="result-action-row">
+                            <button class="outline-button" id="downloadInterviewReport">
+                                <i class="fa-solid fa-file-arrow-down"></i> Export Report
+                            </button>
+                            <button class="primary-button" id="retryLive">
+                                Practice Again <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <aside class="results-side-column">
+                        <div class="panel result-summary-panel">
+                            <span class="section-kicker">INTERVIEW SUMMARY</span>
+                            <h3 id="liveResultRole">Full Stack Developer</h3>
+                            <div class="summary-row">
+                                <span>Interview type</span><strong id="liveResultType">Technical</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Experience</span><strong id="liveResultExperience">Fresher</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Answers</span><strong id="liveResultAnswers">0</strong>
+                            </div>
+                        </div>
+
+                        <div class="panel result-next-step">
+                            <span class="next-step-icon"><i class="fa-solid fa-chart-line"></i></span>
+                            <h3>Build your confidence</h3>
+                            <p>Use the feedback from this session to prepare for your next interview.</p>
+                            <button class="text-button" id="startMcqFromLive">
+                                Practice MCQs <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ================= ALL SESSIONS SCREEN ================= -->
+            <section class="screen" id="historyScreen">
+                <div class="screen-heading">
+                    <button class="back-button" data-screen="homeScreen"
+                            aria-label="Go back">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h1>Interview History</h1>
+                        <p>Review the sessions saved in this browser.</p>
+                    </div>
+                </div>
+
+                <div class="panel history-panel">
+                    <div class="panel-heading">
+                        <span class="panel-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                        <div>
+                            <h3>Your practice sessions</h3>
+                            <p>Track your preparation over time.</p>
+                        </div>
+                    </div>
+                    <div id="historySessions" class="history-list">
+                        <div class="empty-state">
+                            <span class="empty-icon"><i class="fa-regular fa-folder-open"></i></span>
+                            <strong>No sessions yet</strong>
+                            <p>Your completed sessions will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Toast notifications -->
+            <div class="toast-container" id="toastContainer"
+                 aria-live="polite" aria-atomic="true"></div>
+
+            <!-- Confirmation modal -->
+            <div class="modal-backdrop" id="confirmModal" hidden>
+                <div class="modal-card" role="dialog" aria-modal="true"
+                     aria-labelledby="confirmTitle">
+                    <div class="modal-icon">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <h3 id="confirmTitle">End this session?</h3>
+                    <p id="confirmMessage">
+                        Your current progress may be incomplete.
+                    </p>
+                    <div class="modal-actions">
+                        <button class="outline-button" id="cancelConfirm">Continue practice</button>
+                        <button class="primary-button" id="acceptConfirm">End session</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/interview.js') }}" defer></script>
+</body>
+</html>

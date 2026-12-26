@@ -1,0 +1,644 @@
+ ```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08091b">
+    <meta name="description" content="Practice 150 important Python programming and Data Structures and Algorithms interview questions with EduVision AI.">
+    <title>Coding Practice | EduVision AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/coding-practice.css') }}">
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="brand-copy">
+                <strong>EduVision <span>AI</span></strong>
+                <small>LEARN · BUILD · GROW</small>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a class="nav-item" href="{{ url_for('dashboard_details') }}">
+                <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="nav-item" href="{{ url_for('skill_gap_analyzer') }}">
+                <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
+                <span>Skill Gap Analyzer</span>
+            </a>
+
+            <a class="nav-item active" href="{{ url_for('coding') }}">
+                <span class="nav-icon"><i class="fa-solid fa-code"></i></span>
+                <span>Coding Practice</span>
+                <span class="nav-active-dot"></span>
+            </a>
+
+            <a class="nav-item" href="{{ url_for('resume_builder') }}">
+                <span class="nav-icon"><i class="fa-solid fa-file-lines"></i></span>
+                <span>Resume Builder</span>
+            </a>
+
+            <a class="nav-item" href="{{ url_for('interview') }}">
+                <span class="nav-icon"><i class="fa-solid fa-microphone-lines"></i></span>
+                <span>Mock Interview</span>
+            </a>
+
+            <a class="nav-item" href="{{ url_for('notification') }}">
+                <span class="nav-icon"><i class="fa-regular fa-bell"></i></span>
+                <span>Notifications</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-upgrade">
+                <div class="upgrade-orb">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <strong>Keep leveling up</strong>
+                <p>Every problem brings you closer to your goals.</p>
+                <div class="upgrade-decoration"></div>
+            </div>
+
+            <a class="nav-item" href="{{ url_for('profile_page') }}">
+                <span class="nav-icon"><i class="fa-regular fa-user"></i></span>
+                <span>My Profile</span>
+            </a>
+
+            <a class="nav-item logout-link" href="{{ url_for('logout') }}">
+                <span class="nav-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+                <span>Log Out</span>
+            </a>
+
+            <div class="sidebar-footer">
+                <span class="online-indicator"></span>
+                Your learning space
+                <span class="footer-version">v1.0</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main workspace -->
+    <main class="main-content">
+
+        <!-- Top navigation -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button mobile-menu-button" id="mobileMenu" type="button" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <strong>Coding Practice</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-status">
+                    <span class="online-indicator"></span>
+                    <span>Workspace ready</span>
+                </div>
+
+                <a class="topbar-profile" href="{{ url_for('profile_page') }}" aria-label="Open profile">
+                    <span class="avatar">
+                        {{ (user_name or session.get('user_name', 'U'))[:1]|upper }}
+                    </span>
+                    <span class="profile-copy">
+                        <strong>{{ user_name or session.get('user_name', 'Learner') }}</strong>
+                        <small>Learning workspace</small>
+                    </span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- Welcome hero -->
+            <section class="hero-section">
+                <div class="hero-copy">
+                    <div class="eyebrow">
+                        <span class="eyebrow-sparkle"><i class="fa-solid fa-sparkles"></i></span>
+                        YOUR NEXT BREAKTHROUGH STARTS HERE
+                    </div>
+
+                    <h1>Think in code.<br><span>Build your future.</span></h1>
+
+                    <p class="hero-description">
+                        Master Python programming and Data Structures & Algorithms
+                        through 150 carefully selected coding challenges, placement
+                        questions and technical interview problems.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="primary-button" id="startPracticeBtn" type="button">
+                            <i class="fa-solid fa-play"></i>
+                            Start Practicing
+                            <i class="fa-solid fa-arrow-right button-arrow"></i>
+                        </button>
+
+                        <div class="hero-note">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Learn at your own pace
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="visual-glow"></div>
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+
+                    <div class="floating-code code-top">
+                        <span class="code-dot pink"></span>
+                        <span class="code-dot violet"></span>
+                        <span class="code-dot blue"></span>
+                        <span class="code-label">python.py</span>
+                    </div>
+
+                    <div class="code-visual-card">
+                        <div class="visual-code-line">
+                            <span class="line-number">01</span>
+                            <span class="code-purple">def</span>
+                            <span class="code-blue">solve</span><span class="code-white">():</span>
+                        </div>
+                        <div class="visual-code-line">
+                            <span class="line-number">02</span>
+                            <span class="code-indent"></span>
+                            <span class="code-pink">skills</span> <span class="code-white">=</span>
+                            <span class="code-green">"limitless"</span>
+                        </div>
+                        <div class="visual-code-line">
+                            <span class="line-number">03</span>
+                            <span class="code-indent"></span>
+                            <span class="code-purple">return</span>
+                            <span class="code-blue">success</span>
+                        </div>
+                        <div class="visual-code-line">
+                            <span class="line-number">04</span>
+                            <span class="code-cursor"></span>
+                        </div>
+                        <div class="visual-success">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Ready to execute</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-chip chip-left">
+                        <span class="chip-icon purple"><i class="fa-solid fa-brain"></i></span>
+                        <span><strong>Problem solving</strong><small>Level up every day</small></span>
+                    </div>
+
+                    <div class="floating-chip chip-right">
+                        <span class="chip-icon pink"><i class="fa-solid fa-bolt"></i></span>
+                        <span><strong>Run your code</strong><small>Instant feedback</small></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-grid" aria-label="Practice statistics">
+                <article class="stat-card stat-violet">
+                    <div class="stat-top">
+                        <span class="stat-icon"><i class="fa-solid fa-layer-group"></i></span>
+                        <span class="stat-tag">PRACTICE LIBRARY</span>
+                    </div>
+                    <div class="stat-value" id="problemCount">150</div>
+                    <div class="stat-label">Coding challenges</div>
+                    <div class="stat-footnote">Python + Data Structures & Algorithms</div>
+                    <div class="stat-decoration"></div>
+                </article>
+
+                <article class="stat-card stat-pink">
+                    <div class="stat-top">
+                        <span class="stat-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        <span class="stat-tag">YOUR PROGRESS</span>
+                    </div>
+                    <div class="stat-value" id="completedCount">0</div>
+                    <div class="stat-label">Completed challenges</div>
+                    <div class="stat-footnote">Keep building your streak</div>
+                    <div class="stat-decoration"></div>
+                </article>
+
+                <article class="stat-card stat-blue">
+                    <div class="stat-top">
+                        <span class="stat-icon"><i class="fa-solid fa-gauge-high"></i></span>
+                        <span class="stat-tag">CURRENT LEVEL</span>
+                    </div>
+                    <div class="stat-value" id="currentDifficulty">Easy</div>
+                    <div class="stat-label">Selected challenge</div>
+                    <div class="stat-footnote">One problem at a time</div>
+                    <div class="stat-decoration"></div>
+                </article>
+
+                <article class="stat-card stat-orange">
+                    <div class="stat-top">
+                        <span class="stat-icon"><i class="fa-solid fa-trophy"></i></span>
+                        <span class="stat-tag">YOUR MISSION</span>
+                    </div>
+                    <div class="stat-value">Grow<span class="stat-value-small"> daily</span></div>
+                    <div class="stat-label">Practice with purpose</div>
+                    <div class="stat-footnote">Consistency beats intensity</div>
+                    <div class="stat-decoration"></div>
+                </article>
+            </section>
+
+            <!-- Practice workspace heading -->
+            <section class="workspace-heading" id="practiceWorkspace">
+                <div>
+                    <div class="section-kicker"><span></span> THE CODING LAB</div>
+                    <h2>Your practice workspace</h2>
+                    <p>Choose a Python or DSA challenge, write your solution, and see the result.</p>
+                </div>
+
+                <div class="workspace-language">
+                    <span class="language-status"></span>
+                    <i class="fa-brands fa-python"></i>
+                    Python + DSA
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </section>
+
+            <!-- Coding workspace -->
+            <section class="coding-workspace">
+
+                <!-- Problem explorer -->
+                <aside class="problem-explorer">
+                    <div class="panel-heading explorer-heading">
+                        <div>
+                            <div class="panel-title"><i class="fa-solid fa-list-check"></i> Problem library</div>
+                            <p>Find your next challenge</p>
+                        </div>
+                        <span class="count-pill" id="libraryCount">150</span>
+                    </div>
+
+                    <div class="problem-search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="search"
+                            id="problemSearch"
+                            placeholder="Search challenges..."
+                            autocomplete="off"
+                            aria-label="Search coding challenges">
+                        <kbd>/</kbd>
+                    </div>
+
+                    <div class="filter-wrap">
+                        <label for="categoryFilter">TOPIC</label>
+                        <select id="categoryFilter">
+                            <option value="all">All topics</option>
+                            <option value="Basics">Basics</option>
+                            <option value="Math">Mathematics</option>
+                            <option value="Loops">Loops</option>
+                            <option value="Strings">Strings</option>
+                            <option value="Arrays">Arrays</option>
+                            <option value="Searching">Searching</option>
+                            <option value="Sorting">Sorting</option>
+                            <option value="Recursion">Recursion</option>
+                            <option value="Stacks">Stacks</option>
+                            <option value="Queues">Queues</option>
+                            <option value="Linked Lists">Linked Lists</option>
+                            <option value="Trees">Trees</option>
+                            <option value="Graphs">Graphs</option>
+                            <option value="Dynamic Programming">Dynamic Programming</option>
+                        </select>
+                    </div>
+
+                    <div class="problem-list-heading">
+                        <span>CHALLENGES</span>
+                        <span>STATUS</span>
+                    </div>
+
+                    <div class="problem-list" id="problemList">
+                        <div class="problem-list-loading">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i>
+                            Loading challenges...
+                        </div>
+                    </div>
+
+                    <div class="explorer-footer">
+                        <span class="online-indicator"></span>
+                        <span>150 Python & DSA programs</span>
+                    </div>
+                </aside>
+
+                <!-- Main editor column -->
+                <div class="editor-column">
+
+                    <!-- Problem details -->
+                    <section class="problem-details panel">
+                        <div class="problem-details-top">
+                            <div class="problem-title-group">
+                                <div class="problem-overline">
+                                    <span id="problemNumber">Problem 1</span>
+                                    <span class="overline-divider">/</span>
+                                    <span>CODING CHALLENGE</span>
+                                </div>
+                                <h3 id="problemTitle">Hello, World!</h3>
+                            </div>
+
+                            <div class="problem-badges">
+                                <span class="difficulty-badge" id="problemDifficulty">Easy</span>
+                                <span class="category-badge" id="problemCategory">Basics</span>
+                            </div>
+                        </div>
+
+                        <div class="problem-description" id="problemDescription">
+                            Print Hello, World!
+                        </div>
+
+                        <div class="company-section">
+                            <div class="company-section-label">
+                                <i class="fa-solid fa-building"></i>
+                                <span>INTERVIEW PRACTICE</span>
+                            </div>
+                            <div class="detail-company-badges" id="problemCompanies">
+                                <span class="company-badge">Interview Practice</span>
+                            </div>
+                            <span class="company-disclaimer">Company associations are shown only where reliably sourced.</span>
+                        </div>
+
+                        <div class="example-grid">
+                            <div class="example-card">
+                                <div class="example-heading">
+                                    <span><i class="fa-solid fa-arrow-right-to-bracket"></i> Sample input</span>
+                                    <button type="button" class="example-copy" id="copyExampleInput" aria-label="Copy sample input">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                                <pre id="exampleInput">(No input required)</pre>
+                            </div>
+
+                            <div class="example-card">
+                                <div class="example-heading">
+                                    <span><i class="fa-solid fa-arrow-right-from-bracket"></i> Expected output</span>
+                                    <button type="button" class="example-copy" id="copyExampleOutput" aria-label="Copy expected output">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                                <pre id="exampleOutput">Hello, World!</pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Code editor -->
+                    <section class="editor-panel panel">
+                        <div class="editor-toolbar">
+                            <div class="editor-tab">
+                                <span class="file-python"><i class="fa-brands fa-python"></i></span>
+                                <span>solution.py</span>
+                                <span class="unsaved-dot" title="Editor content"></span>
+                            </div>
+
+                            <div class="editor-toolbar-right">
+                                <label class="language-label" for="languageSelect">
+                                    <i class="fa-solid fa-code"></i>
+                                </label>
+                                <select id="languageSelect" aria-label="Programming language">
+                                    <option value="python" selected>Python 3</option>
+                                </select>
+                                <button class="toolbar-icon" id="resetCodeBtn" type="button" title="Restore starter code" aria-label="Restore starter code">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="editor-body">
+                            <pre class="line-numbers" id="lineNumbers" aria-hidden="true">1</pre>
+                            <textarea
+                                id="codeEditor"
+                                spellcheck="false"
+                                autocapitalize="off"
+                                autocomplete="off"
+                                autocorrect="off"
+                                wrap="off"
+                                aria-label="Python code editor"
+                                placeholder="# Write your Python solution here...">print("Hello, World!")</textarea>
+                        </div>
+
+                        <div class="editor-statusbar">
+                            <div class="editor-status-left">
+                                <span><i class="fa-solid fa-code-branch"></i> Python</span>
+                                <span><i class="fa-regular fa-file-code"></i> UTF-8</span>
+                                <span id="cursorPosition">Ln 1, Col 1</span>
+                            </div>
+                            <div class="editor-status-right">
+                                <span class="status-dot"></span>
+                                Ready to code
+                            </div>
+                        </div>
+
+                        <div class="editor-actions">
+                            <div class="editor-actions-left">
+                                <button class="secondary-button" id="inputToggle" type="button" aria-expanded="true">
+                                    <i class="fa-solid fa-terminal"></i>
+                                    Custom input
+                                    <i id="inputToggleIcon" class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <span class="shortcut-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</span>
+                            </div>
+
+                            <div class="editor-actions-right">
+                                <button class="secondary-button clear-button" id="clearOutputBtn" type="button">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    Clear output
+                                </button>
+                                <button class="secondary-button submit-button" id="submitCodeBtn" type="button">
+                                    <i class="fa-solid fa-check"></i>
+                                    Submit
+                                </button>
+                                <button class="primary-button run-button" id="runCodeBtn" type="button">
+                                    <i class="fa-solid fa-play"></i>
+                                    Run Code
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Input panel: unchanged -->
+                        <div class="terminal-input-panel" id="terminalInputPanel">
+                            <div class="terminal-panel-heading">
+                                <div>
+                                    <i class="fa-solid fa-keyboard"></i>
+                                    <strong>Program input</strong>
+                                </div>
+                                <span>STDIN</span>
+                            </div>
+                            <textarea
+                                id="terminalInput"
+                                spellcheck="false"
+                                aria-label="Custom program input"
+                                placeholder="Enter input values here, one per line..."></textarea>
+                            <div class="input-help">
+                                <i class="fa-regular fa-circle-question"></i>
+                                Provide the values your program reads with input().
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Output panel: unchanged -->
+                    <section class="output-panel panel" id="outputPanel">
+                        <div class="output-toolbar">
+                            <div class="output-tabs">
+                                <button class="output-tab active" id="outputTabLabel" type="button">
+                                    <i class="fa-solid fa-terminal"></i>
+                                    Output
+                                </button>
+                                <span class="output-divider"></span>
+                                <span class="output-subtitle">Program execution results</span>
+                            </div>
+
+                            <div class="output-toolbar-actions">
+                                <span class="execution-status" id="executionStatus">Ready</span>
+                                <button class="toolbar-icon" id="copyOutputBtn" type="button" title="Copy output" aria-label="Copy output">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="output-console" id="outputConsole" aria-live="polite">
+                            <div class="console-welcome">
+                                <div class="console-welcome-icon">
+                                    <i class="fa-solid fa-terminal"></i>
+                                </div>
+                                <strong>Your output will appear here</strong>
+                                <p>Write your program above and click <b>Run Code</b>.</p>
+                            </div>
+                            <pre id="outputResult" hidden></pre>
+                        </div>
+
+                        <div class="execution-footer">
+                            <div class="execution-message" id="executionMessage">
+                                Ready when you are.
+                            </div>
+                            <div class="execution-time">
+                                <i class="fa-regular fa-clock"></i>
+                                <span id="executionTime">—</span>
+                            </div>
+                        </div>
+
+                        <div class="test-results" id="testsResult" hidden>
+                            <div class="test-results-heading">
+                                <div>
+                                    <h4><i class="fa-solid fa-flask"></i> Submission results</h4>
+                                    <p id="testSummary">Your test results will appear here.</p>
+                                </div>
+                                <span class="test-status" id="testStatus">Waiting</span>
+                            </div>
+                            <div class="test-cases-container" id="testCasesContainer"></div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- Learning tips -->
+            <section class="bottom-learning-section">
+                <div class="learning-tip-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="learning-tip-copy">
+                    <strong>A little tip for your next breakthrough</strong>
+                    <p>Try solving a challenge yourself before checking the starter solution. Test edge cases and learn why your code works.</p>
+                </div>
+                <div class="learning-tip-decoration"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            </section>
+
+            <footer class="page-footer">
+                <span>© {{ current_year or 2026 }} EduVision AI</span>
+                <span>Designed for curious minds and ambitious futures.</span>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<!-- Toast messages -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+    // Existing mobile sidebar and page controls.
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("sidebar");
+        const backdrop = document.getElementById("sidebarBackdrop");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const closeButton = document.getElementById("sidebarClose");
+
+        function closeSidebar() {
+            sidebar?.classList.remove("open");
+            backdrop?.classList.remove("visible");
+        }
+
+        mobileMenu?.addEventListener("click", function () {
+            sidebar?.classList.toggle("open");
+            backdrop?.classList.toggle("visible");
+        });
+
+        closeButton?.addEventListener("click", closeSidebar);
+        backdrop?.addEventListener("click", closeSidebar);
+
+        document.getElementById("startPracticeBtn")?.addEventListener("click", function () {
+            document.getElementById("practiceWorkspace")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+
+        document.getElementById("copyExampleInput")?.addEventListener("click", async function () {
+            const text = document.getElementById("exampleInput")?.textContent || "";
+            try {
+                await navigator.clipboard.writeText(text);
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+                setTimeout(() => this.innerHTML = '<i class="fa-regular fa-copy"></i>', 1200);
+            } catch {
+                document.getElementById("terminalInput").value = text;
+            }
+        });
+
+        document.getElementById("copyExampleOutput")?.addEventListener("click", async function () {
+            const text = document.getElementById("exampleOutput")?.textContent || "";
+            try {
+                await navigator.clipboard.writeText(text);
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+                setTimeout(() => this.innerHTML = '<i class="fa-regular fa-copy"></i>', 1200);
+            } catch {
+                console.info("Clipboard access is unavailable.");
+            }
+        });
+
+        document.getElementById("problemList")?.addEventListener("click", function (event) {
+            const item = event.target.closest("[data-problem-id]");
+            if (!item) return;
+
+            setTimeout(function () {
+                const selected = document.querySelector(".problem-item.active");
+                if (selected) {
+                    selected.scrollIntoView({ block: "nearest", behavior: "smooth" });
+                }
+            }, 50);
+        });
+    });
+</script>
+
+<script src="{{ url_for('static', filename='js/coding-practice.js') }}" defer></script>
+</body>
+</html>
+```

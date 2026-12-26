@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08091b">
+
+    <title>Notifications Center | EduVision AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/notifications-center.css') }}">
+
+    <style>
+        /* Typing-only AI Support: hide microphone and voice controls */
+        #voiceInputButton,
+        #voiceOutputButton,
+        .chat-input-area .chat-tool-button,
+        #voiceStatus {
+            display: none !important;
+            visibility: hidden !important;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="notification-page">
+
+    <!-- BACKGROUND -->
+    <div class="cosmic-background">
+        <div class="cosmic-orb orb-one"></div>
+        <div class="cosmic-orb orb-two"></div>
+        <div class="cosmic-orb orb-three"></div>
+        <div class="stars"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="brand-name">
+                <h2>EduVision <span>AI</span></h2>
+                <p>LEARN • GROW • ACHIEVE</p>
+            </div>
+
+            <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+
+            <div class="profile-details">
+                <h4>{{ session.get('user_name', 'Student') }}</h4>
+                <span>EduVision Member</span>
+            </div>
+
+            <span class="online-indicator"></span>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="/dashboard-details" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/skill-gap-analyzer" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Skill Gap Analyzer</span>
+            </a>
+
+            <a href="/coding" class="nav-link">
+                <i class="fa-solid fa-code"></i>
+                <span>Coding Practice</span>
+            </a>
+
+            <a href="/resume-builder" class="nav-link">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Resume Builder</span>
+            </a>
+
+            <a href="/interview" class="nav-link">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <span>Mock Interview</span>
+            </a>
+
+            <p class="nav-heading">PERSONAL</p>
+
+            <a href="/notification" class="nav-link active">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+                <span class="sidebar-notification-count" id="sidebarUnreadCount">0</span>
+            </a>
+
+            <a href="/profile" class="nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help-card">
+                <div class="help-card-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h4>Need assistance?</h4>
+                <p>Our AI Support assistant is ready to help.</p>
+
+                <button type="button" id="sidebarSupportButton">
+                    Ask AI Support
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <a href="/logout" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <p class="breadcrumb">PERSONAL SPACE / NOTIFICATIONS</p>
+                    <h2>Notifications Center</h2>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">Your Activity</span>
+                </div>
+
+                <button type="button" class="topbar-bell" id="topbarBell" aria-label="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="topbarUnreadCount">0</span>
+                </button>
+
+                <div class="topbar-user">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <strong>{{ session.get('user_name', 'Student') }}</strong>
+                        <small>My Account</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="content-wrapper">
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+
+                <div class="welcome-text">
+
+                    <span class="section-eyebrow">
+                        <i class="fa-solid fa-sparkles"></i>
+                        YOUR PERSONAL ACTIVITY HUB
+                    </span>
+
+                    <h1>Stay <span>Connected.</span></h1>
+
+                    <p>
+                        Your learning updates, important alerts, support
+                        conversations and account notifications — all in one place.
+                    </p>
+
+                </div>
+
+                <div class="welcome-illustration">
+
+                    <div class="welcome-glow"></div>
+
+                    <div class="welcome-bell">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+                    <div class="welcome-orbit orbit-one"></div>
+                    <div class="welcome-orbit orbit-two"></div>
+
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Notifications</p>
+                        <h3 id="totalNotifications">0</h3>
+                        <span>All updates</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon pink">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <p>Unread Notifications</p>
+                        <h3 id="unreadNotifications">0</h3>
+                        <span>Needs attention</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-envelope-open"></i>
+                    </div>
+
+                    <div>
+                        <p>Read Notifications</p>
+                        <h3 id="readNotifications">0</h3>
+                        <span>Already viewed</span>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="content-panel notifications-panel" id="notificationsSection">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-eyebrow">YOUR UPDATES</span>
+                        <h2>Recent Notifications</h2>
+                        <p>Stay informed about your EduVision activities.</p>
+                    </div>
+
+                    <div class="panel-actions">
+
+                        <button type="button" class="secondary-button" id="markAllReadButton">
+                            <i class="fa-solid fa-check-double"></i>
+                            Mark all read
+                        </button>
+
+                        <button type="button" class="danger-outline-button" id="clearAllButton">
+                            <i class="fa-regular fa-trash-can"></i>
+                            Clear all
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-toolbar">
+
+                    <div class="filter-tabs" id="notificationFilters">
+
+                        <button type="button" class="filter-tab active" data-filter="all">
+                            All <span id="allFilterCount">0</span>
+                        </button>
+
+                        <button type="button" class="filter-tab" data-filter="unread">
+                            Unread <span id="unreadFilterCount">0</span>
+                        </button>
+
+                        <button type="button" class="filter-tab" data-filter="read">
+                            Read <span id="readFilterCount">0</span>
+                        </button>
+
+                    </div>
+
+                    <button type="button" class="refresh-button" id="refreshNotifications">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="notification-list" id="notificationList">
+
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <p>Loading notifications...</p>
+                    </div>
+
+                </div>
+
+                <div class="notification-footer" id="notificationFooterText">
+                    Your latest updates will appear here.
+                </div>
+
+            </section>
+
+            <!-- AI SUPPORT -->
+            <section class="content-panel support-panel" id="aiSupportSection">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-eyebrow">INTELLIGENT ASSISTANCE</span>
+                        <h2>EduVision AI Support</h2>
+                        <p>Ask questions about any EduVision module using text.</p>
+                    </div>
+
+                    <div class="ai-status">
+                        <span class="ai-status-dot"></span>
+                        AI Support
+                    </div>
+
+                </div>
+
+                <div class="support-layout">
+
+                    <!-- CHAT -->
+                    <div class="support-chat-card">
+
+                        <div class="chat-header">
+
+                            <div class="chat-bot-avatar">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+
+                            <div class="chat-header-info">
+                                <h3>EduVision Assistant</h3>
+                                <span>
+                                    <span class="chat-online-dot"></span>
+                                    Ready to help
+                                </span>
+                            </div>
+
+                            <button type="button" class="new-chat-button" id="newSupportChatButton">
+                                <i class="fa-solid fa-plus"></i>
+                                New Chat
+                            </button>
+
+                        </div>
+
+                        <div class="chat-messages" id="supportChatMessages" aria-live="polite">
+
+                            <div class="chat-message assistant-message">
+
+                                <div class="message-avatar">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+
+                                <div class="message-content">
+
+                                    <div class="message-bubble">
+                                        <p>Hello! Welcome to EduVision AI Support.</p>
+
+                                        <p>
+                                            Tell me what you need help with.
+                                            I can assist you with your EduVision modules.
+                                        </p>
+                                    </div>
+
+                                    <span class="message-time">AI Assistant</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="chat-typing-indicator" id="supportTypingIndicator" hidden>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <small>AI is thinking...</small>
+                        </div>
+
+                        <form class="chat-input-area" id="supportChatForm">
+
+                            <textarea
+                                id="supportMessageInput"
+                                placeholder="Type your question here..."
+                                rows="1"
+                                maxlength="5000"
+                                aria-label="Your question"></textarea>
+
+                            <button type="submit"
+                                    class="send-message-button"
+                                    id="sendSupportMessageButton"
+                                    aria-label="Send message">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+
+                        </form>
+
+                        <div class="chat-disclaimer">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Do not share passwords or sensitive personal information.
+                        </div>
+
+                    </div>
+
+                    <!-- QUICK HELP -->
+                    <aside class="support-side-card">
+
+                        <div class="support-side-icon">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+
+                        <h3>Quick Help</h3>
+                        <p>Select a topic to ask the AI assistant.</p>
+
+                        <div class="suggestion-list">
+
+                            <button type="button"
+                                    class="suggestion-button"
+                                    data-question="I need help with the Coding Practice module.">
+
+                                <span class="suggestion-icon purple">
+                                    <i class="fa-solid fa-code"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Coding Practice</strong>
+                                    <small>Code and execution help</small>
+                                </span>
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="suggestion-button"
+                                    data-question="I need help with the Skill Gap Analyzer.">
+
+                                <span class="suggestion-icon pink">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Skill Gap Analyzer</strong>
+                                    <small>Skill analysis help</small>
+                                </span>
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="suggestion-button"
+                                    data-question="I need help with the Resume Builder.">
+
+                                <span class="suggestion-icon blue">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Resume Builder</strong>
+                                    <small>Resume creation help</small>
+                                </span>
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="suggestion-button"
+                                    data-question="I need help with Mock Interview.">
+
+                                <span class="suggestion-icon green">
+                                    <i class="fa-solid fa-microphone-lines"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Mock Interview</strong>
+                                    <small>Interview assistance</small>
+                                </span>
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="suggestion-button"
+                                    data-question="I need help with my EduVision account.">
+
+                                <span class="suggestion-icon orange">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Account Support</strong>
+                                    <small>Login and account help</small>
+                                </span>
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="support-tip">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <p>Type your question in the message box and send it to AI Support.</p>
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+
+                <div class="footer-brand">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    EduVision AI
+                </div>
+
+                <p>Empowering your learning journey, one step at a time.</p>
+
+                <span>© 2026 EduVision AI. All rights reserved.</span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- TOASTS -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-overlay" id="confirmationModal" hidden>
+
+    <div class="confirmation-modal">
+
+        <div class="modal-icon">
+            <i class="fa-solid fa-circle-question"></i>
+        </div>
+
+        <h3 id="confirmationTitle">Are you sure?</h3>
+
+        <p id="confirmationMessage">Please confirm this action.</p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="secondary-button" id="cancelConfirmation">
+                Cancel
+            </button>
+
+            <button type="button" class="danger-button" id="confirmAction">
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BACKEND API CONFIGURATION -->
+<script>
+    window.EDUVISION_NOTIFICATION_CONFIG = {
+
+        endpoints: {
+            notifications: "/api/notifications",
+            unreadCount: "/api/notifications/unread-count",
+            markAllRead: "/api/notifications/mark-all-read",
+            clearAll: "/api/notifications/clear-all",
+            supportChat: "/api/support/chat"
+        }
+
+    };
+</script>
+
+<!-- NOTIFICATION JAVASCRIPT -->
+<script
+    src="{{ url_for('static', filename='js/notifications-center.js') }}"
+    defer>
+</script>
+
+</body>
+</html>
+

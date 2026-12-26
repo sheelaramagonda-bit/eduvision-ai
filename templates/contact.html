@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVision AI | Contact Us</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+
+    <style>
+        /* Contact form feedback */
+        .contact-feedback-container {
+            display: grid;
+            gap: 12px;
+            margin: 0 0 20px;
+        }
+
+        .contact-feedback {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            animation: feedbackAppear 0.35s ease-out;
+        }
+
+        .contact-feedback i {
+            margin-top: 4px;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .contact-feedback.success {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(52, 211, 153, 0.55);
+        }
+
+        .contact-feedback.success i {
+            color: #34d399;
+        }
+
+        .contact-feedback.danger,
+        .contact-feedback.error {
+            background: rgba(244, 63, 94, 0.15);
+            border-color: rgba(251, 113, 133, 0.55);
+        }
+
+        .contact-feedback.danger i,
+        .contact-feedback.error i {
+            color: #fb7185;
+        }
+
+        .contact-feedback.warning,
+        .contact-feedback.info,
+        .contact-feedback.message {
+            background: rgba(56, 189, 248, 0.13);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .contact-feedback.warning i,
+        .contact-feedback.info i,
+        .contact-feedback.message i {
+            color: #7dd3fc;
+        }
+
+        @keyframes feedbackAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .premium-send-button:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- PREMIUM BACKGROUND -->
+<div class="background">
+    <div class="grid-overlay"></div>
+    <div class="aurora aurora1"></div>
+    <div class="aurora aurora2"></div>
+    <div class="aurora aurora3"></div>
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+    <div class="particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="header">
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>EduVision AI</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/modules">Modules</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact" class="active">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="/login" class="login-btn">Login</a>
+            <a href="/register" class="start-btn">Get Started</a>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="contact-hero">
+    <div class="hero-left">
+        <span class="hero-badge">
+            <i class="fa-solid fa-headset"></i>
+            WE'D LOVE TO HEAR FROM YOU
+        </span>
+
+        <h1>
+            Let's Build
+            <span>Your Future Together</span>
+        </h1>
+
+        <p>
+            Have questions about EduVision AI, need technical support,
+            or want guidance on choosing the right learning path?
+            Our team is always ready to help you succeed.
+            Reach out to us and we'll respond as quickly as possible.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#contact-form" class="primary-btn">
+                Send Message
+                <i class="fa-solid fa-paper-plane"></i>
+            </a>
+
+            <a href="/modules" class="secondary-btn">
+                Explore Modules
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="contact-circle">
+            <div class="contact-core">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <div class="ring ring1"></div>
+            <div class="ring ring2"></div>
+            <div class="ring ring3"></div>
+
+            <div class="floating-box box1">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Email Support</span>
+            </div>
+
+            <div class="floating-box box2">
+                <i class="fa-solid fa-phone"></i>
+                <span>Quick Response</span>
+            </div>
+
+            <div class="floating-box box3">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Student Guidance</span>
+            </div>
+
+            <div class="floating-box box4">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI Assistance</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT INFORMATION -->
+<section class="contact-info">
+    <div class="section-heading">
+        <span>CONTACT INFORMATION</span>
+
+        <h2>
+            We're Always Ready
+            <br>
+            To Help You
+        </h2>
+
+        <p>
+            Whether you have questions about our platform, need technical
+            assistance, or want guidance on your learning journey,
+            our team is here to support you.
+        </p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <h3>Email Us</h3>
+            <p>sheelaramagonda@gmail.com</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fa-solid fa-phone"></i>
+            </div>
+            <h3>Call Us</h3>
+            <p>+91 8310974808</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h3>Our Location</h3>
+            <p>Bengaluru, Karnataka, India</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <h3>Working Hours</h3>
+            <p>
+                Monday – Saturday
+                <br>
+                9:00 AM – 6:00 PM
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT FORM SECTION -->
+<div class="form-container">
+
+    <div class="form-content">
+        <span class="section-tag">SEND A MESSAGE</span>
+
+        <h2>
+            We'd Love
+            <br>
+            To Hear From You
+        </h2>
+
+        <p>
+            Whether you have questions, need technical assistance,
+            want learning guidance, or simply wish to share your
+            feedback, our team is here to help. Fill out the form
+            and we'll get back to you as soon as possible.
+        </p>
+    </div>
+
+    <section class="premium-contact-section" id="contact-form">
+        <div class="premium-form-container">
+
+            <div class="premium-form-heading">
+                <span class="form-tag">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    SEND A MESSAGE
+                </span>
+
+                <h2>
+                    We'd Love
+                    <span>To Hear From You</span>
+                </h2>
+
+                <p>
+                    Have a question, need technical assistance, or want
+                    guidance on your learning journey? Send us a message
+                    and our team will get back to you.
+                </p>
+            </div>
+
+            <!-- FEEDBACK FROM FLASK -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="contact-feedback-container"
+                         role="status"
+                         aria-live="polite">
+                        {% for category, message in messages %}
+                            <div class="contact-feedback {{ category }}">
+                                <i class="fa-solid
+                                    {% if category == 'success' %}
+                                        fa-circle-check
+                                    {% elif category == 'danger' or category == 'error' %}
+                                        fa-circle-exclamation
+                                    {% elif category == 'warning' %}
+                                        fa-triangle-exclamation
+                                    {% else %}
+                                        fa-circle-info
+                                    {% endif %}">
+                                </i>
+
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- FORM -->
+            <form method="POST"
+                  action="{{ url_for('contact') }}"
+                  class="premium-contact-form"
+                  id="premiumContactForm">
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="name">
+                            <i class="fa-solid fa-user"></i>
+                            Your Name
+                        </label>
+
+                        <div class="field-wrapper">
+                            <i class="fa-solid fa-user field-icon"></i>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                autocomplete="name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">
+                            <i class="fa-solid fa-envelope"></i>
+                            Your Email
+                        </label>
+
+                        <div class="field-wrapper">
+                            <i class="fa-solid fa-envelope field-icon"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                maxlength="254"
+                                required
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="subject">
+                        <i class="fa-solid fa-tag"></i>
+                        Subject
+                    </label>
+
+                    <div class="field-wrapper">
+                        <i class="fa-solid fa-tag field-icon"></i>
+
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="What can we help you with?"
+                            maxlength="200"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="message">
+                        <i class="fa-solid fa-message"></i>
+                        Message
+                    </label>
+
+                    <div class="field-wrapper message-wrapper">
+                        <i class="fa-solid fa-comment-dots field-icon"></i>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Tell us how we can help you..."
+                            rows="5"
+                            maxlength="5000"
+                            required
+                        ></textarea>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="premium-send-button"
+                    id="contactSubmitButton"
+                >
+                    <span>Send Message</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+                <div class="form-privacy">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>
+                        Your information is secure and will only be used
+                        to respond to your message.
+                    </span>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+
+<!-- WHY CONTACT US -->
+<section class="why-contact">
+    <div class="section-heading">
+        <span>WHY CONTACT US</span>
+
+        <h2>
+            We're Here To
+            <br>
+            Support Every Learner
+        </h2>
+
+        <p>
+            Our team is committed to providing timely assistance,
+            personalized guidance, and continuous support to help
+            every student make the most of EduVision AI.
+        </p>
+    </div>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3>Technical Support</h3>
+            <p>
+                Get quick assistance if you face any technical
+                issues while using the platform.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <h3>Learning Guidance</h3>
+            <p>
+                Receive expert guidance to choose the right
+                modules and improve your learning journey.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <h3>Feedback &amp; Suggestions</h3>
+            <p>
+                Share your ideas and help us continuously improve
+                EduVision AI for every student.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fa-solid fa-handshake"></i>
+            </div>
+            <h3>Partnerships</h3>
+            <p>
+                Connect with us for academic collaborations,
+                workshops, and future partnership opportunities.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FREQUENTLY ASKED QUESTIONS -->
+<section class="faq-section">
+    <div class="section-heading">
+        <span>FREQUENTLY ASKED QUESTIONS</span>
+
+        <h2>
+            Have Questions?
+            <br>
+            We've Got Answers
+        </h2>
+
+        <p>
+            Here are some of the most common questions students ask
+            about EduVision AI and our learning platform.
+        </p>
+    </div>
+
+    <div class="faq-container">
+        <details class="faq-item">
+            <summary>How do I create an EduVision AI account?</summary>
+            <p>
+                Click the <strong>Get Started</strong> button on the homepage,
+                complete the registration form, and you'll be able to access
+                the platform instantly.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Is EduVision AI free to use?</summary>
+            <p>
+                Yes. EduVision AI provides students with access to essential
+                learning modules and AI-powered educational features.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>How can I contact technical support?</summary>
+            <p>
+                You can fill out the contact form above or reach us through
+                the email address provided in the Contact Information section.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Can I access all learning modules after logging in?</summary>
+            <p>
+                Yes. After logging into your account, you can explore all
+                available learning modules based on your educational needs.
+            </p>
+        </details>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="contact-cta">
+    <div class="cta-box">
+        <span class="section-tag">START YOUR JOURNEY</span>
+
+        <h2>
+            Ready To Transform
+            <br>
+            Your Learning Experience?
+        </h2>
+
+        <p>
+            Join EduVision AI today and explore intelligent learning,
+            personalized recommendations, coding practice, mock interviews,
+            resume building, and much more—all in one platform.
+        </p>
+
+        <div class="cta-buttons">
+            <a href="/register" class="primary-btn">
+                Get Started
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="/modules" class="secondary-btn">
+                Explore Modules
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Give immediate feedback while the browser submits the form.
+    // Flask will display the final success or error message after the response.
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("premiumContactForm");
+        const button = document.getElementById("contactSubmitButton");
+
+        if (!form || !button) return;
+
+        form.addEventListener("submit", function (event) {
+            if (!form.checkValidity()) return;
+
+            button.disabled = true;
+            button.querySelector("span").textContent = "Sending...";
+            button.querySelector("i").className =
+                "fa-solid fa-spinner fa-spin";
+        });
+    });
+</script>
+
+</body>
+</html>

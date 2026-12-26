@@ -1,0 +1,1145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#03091f">
+
+    <title>Skill Gap Analyzer | EduVision AI</title>
+
+    <meta name="description"
+          content="Analyze your skills and build a personalized career learning roadmap with EduVision AI.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/skill-gap-analyzer.css') }}">
+
+    <!-- Feature card navigation styling -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        .feature-card {
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+        }
+
+        .feature-card:focus-visible {
+            outline: 2px solid #72d9ff;
+            outline-offset: 5px;
+        }
+
+        .shortcut-highlight {
+            scroll-margin-top: 120px;
+            outline: 2px solid rgba(130, 115, 255, 0.8);
+            outline-offset: 5px;
+            border-radius: 18px;
+            transition: outline-color 0.3s ease;
+        }
+
+        #profilePanel,
+        #resultsSection,
+        #roadmapSection,
+        #progressSummary {
+            scroll-margin-top: 120px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body data-user-name="{{ session.get('user_name', 'Student') }}">
+
+<div class="solar-background" aria-hidden="true">
+    <div class="solar-orb solar-orb-one"></div>
+    <div class="solar-orb solar-orb-two"></div>
+    <div class="solar-orb solar-orb-three"></div>
+    <div class="star-field"></div>
+    <div class="background-wave"></div>
+</div>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+        <a class="brand" href="/dashboard-details">
+            <span class="brand-mark">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+
+            <span class="brand-copy">
+                <strong>EduVision AI</strong>
+                <small>Learn <b>·</b> Build <b>·</b> Grow</small>
+            </span>
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <a class="nav-item" href="/dashboard-details">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a class="nav-item active"
+               href="/skill-gap-analyzer"
+               aria-current="page">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Skill Gap Analyzer</span>
+            </a>
+
+            <a class="nav-item" href="/coding">
+                <i class="fa-solid fa-code"></i>
+                <span>Coding Practice</span>
+            </a>
+
+            <a class="nav-item" href="/resume-builder">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>Resume Builder</span>
+            </a>
+
+            <a class="nav-item" href="/interview">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Mock Interview</span>
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <a class="nav-item" href="/profile">
+                <i class="fa-regular fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+            <a class="nav-item" href="/notification">
+                <i class="fa-regular fa-bell"></i>
+                <span>Notifications</span>
+                <span class="nav-notification-dot"></span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-quote">
+            <div class="quote-stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-sparkles"></i>
+            </div>
+
+            <p>Better Skills<br>Brighter Future</p>
+            <span class="quote-underline"></span>
+        </div>
+
+        <div class="sidebar-bottom-glow"></div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    type="button"
+                    aria-label="Open navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="topbar-brand-mobile">
+                <i class="fa-solid fa-graduation-cap"></i>
+                EduVision AI
+            </div>
+
+            <div class="topbar-spacer"></div>
+
+            <div class="topbar-actions">
+
+                <label class="topbar-search-icon"
+                       for="globalSearch"
+                       aria-label="Search roadmap topics">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </label>
+
+                <input class="topbar-search-input"
+                       id="globalSearch"
+                       type="search"
+                       placeholder="Search roadmap topics..."
+                       aria-label="Search roadmap topics">
+
+                <button class="icon-button notification-button"
+                        id="notificationButton"
+                        type="button"
+                        aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="profile-menu"
+                        id="profileMenuButton"
+                        type="button"
+                        aria-label="Student profile">
+
+                    <span class="avatar" id="topAvatar">S</span>
+
+                    <span class="profile-menu-name" id="topUserName">
+                        {{ session.get('user_name', 'Student') }}
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down profile-chevron"></i>
+                </button>
+
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- HERO BANNER -->
+            <section class="hero-banner" aria-labelledby="heroTitle">
+
+                <div class="hero-art" aria-hidden="true">
+
+                    <div class="hero-nebula"></div>
+                    <div class="hero-orbit hero-orbit-one"></div>
+                    <div class="hero-orbit hero-orbit-two"></div>
+
+                    <div class="hero-door">
+                        <span class="hero-door-light"></span>
+                        <span class="hero-door-arrow">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </span>
+                    </div>
+
+                    <div class="hero-step hero-step-one"></div>
+                    <div class="hero-step hero-step-two"></div>
+                    <div class="hero-step hero-step-three"></div>
+                    <div class="hero-step hero-step-four"></div>
+                    <div class="hero-step hero-step-five"></div>
+                    <div class="hero-step hero-step-six"></div>
+
+                    <div class="hero-star hero-star-one"></div>
+                    <div class="hero-star hero-star-two"></div>
+
+                    <div class="hero-floating-label hero-learn">
+                        <i class="fa-solid fa-book-open"></i>
+                        Learn
+                    </div>
+
+                    <div class="hero-floating-label hero-build">
+                        <i class="fa-solid fa-code"></i>
+                        Build
+                    </div>
+
+                    <div class="hero-floating-label hero-grow">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Grow
+                    </div>
+
+                </div>
+
+                <div class="hero-copy">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        SKILL GAP ANALYZER
+                    </div>
+
+                    <h1 id="heroTitle">
+                        Discover Your<br>
+                        <span>Skill Gap</span>
+                    </h1>
+
+                    <p>
+                        Tell EduVision AI where you are today and where
+                        you want your career to go. We'll identify your
+                        missing skills and build a personalized learning
+                        roadmap.
+                    </p>
+
+                    <div class="hero-benefits">
+                        <span>
+                            <i class="fa-solid fa-bullseye"></i>
+                            Personalized Analysis
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-diagram-project"></i>
+                            Smart Roadmap
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-chart-column"></i>
+                            Progress Tracking
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FOUR CLICKABLE FEATURE CARDS -->
+            <section class="feature-grid" aria-label="Skill analyzer steps">
+
+                <button class="feature-card feature-blue"
+                        type="button"
+                        data-scroll-target="profilePanel"
+                        aria-label="Go to your student profile">
+
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+
+                    <span class="feature-card-title">Your Profile</span>
+
+                    <span class="feature-card-description">
+                        Tell us about your education, experience,
+                        skills and target career.
+                    </span>
+
+                    <span class="feature-arrow" aria-hidden="true">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </button>
+
+                <button class="feature-card feature-purple"
+                        type="button"
+                        data-scroll-target="resultsSection"
+                        aria-label="Go to skill gap analysis">
+
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </span>
+
+                    <span class="feature-card-title">
+                        Skill Gap Analysis
+                    </span>
+
+                    <span class="feature-card-description">
+                        Compare your current skills with the skills
+                        required for your target career.
+                    </span>
+
+                    <span class="feature-arrow" aria-hidden="true">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </button>
+
+                <button class="feature-card feature-cyan"
+                        type="button"
+                        data-scroll-target="roadmapSection"
+                        aria-label="Go to personalized learning roadmap">
+
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </span>
+
+                    <span class="feature-card-title">
+                        Personalized Roadmap
+                    </span>
+
+                    <span class="feature-card-description">
+                        Get a step-by-step learning path with
+                        recommended topics and resources.
+                    </span>
+
+                    <span class="feature-arrow" aria-hidden="true">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </button>
+
+                <button class="feature-card feature-pink"
+                        type="button"
+                        data-scroll-target="progressSummary"
+                        aria-label="Go to your learning progress">
+
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+
+                    <span class="feature-card-title">
+                        Your Learning Journey
+                    </span>
+
+                    <span class="feature-card-description">
+                        Track your progress and celebrate every
+                        step toward your career goals.
+                    </span>
+
+                    <span class="feature-arrow" aria-hidden="true">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </button>
+
+            </section>
+
+            <!-- STUDENT PROFILE -->
+            <section class="panel profile-panel"
+                     id="profilePanel"
+                     aria-labelledby="profileTitle"
+                     tabindex="-1">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+
+                    <div class="section-heading-copy">
+                        <span class="section-kicker">STEP 01</span>
+                        <h2 id="profileTitle">Build your student profile</h2>
+                        <p>
+                            Tell us where you are today and where
+                            you want to go.
+                        </p>
+                    </div>
+
+                    <span class="private-label">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Personal profile
+                    </span>
+
+                </div>
+
+                <div class="profile-grid">
+
+                    <div class="form-field">
+                        <label for="educationLevel">Education level</label>
+
+                        <div class="select-wrap">
+                            <i class="fa-solid fa-graduation-cap field-icon"></i>
+
+                            <select id="educationLevel" name="educationLevel">
+                                <option value="high-school">High School</option>
+                                <option value="diploma">Diploma</option>
+                                <option value="undergraduate" selected>Undergraduate</option>
+                                <option value="graduate">Graduate</option>
+                                <option value="postgraduate">Postgraduate</option>
+                                <option value="self-taught">Self-taught</option>
+                                <option value="other">Other</option>
+                            </select>
+
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="experienceLevel">Experience level</label>
+
+                        <div class="select-wrap">
+                            <i class="fa-solid fa-chart-line field-icon"></i>
+
+                            <select id="experienceLevel" name="experienceLevel">
+                                <option value="beginner" selected>Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="working-professional">Working professional</option>
+                            </select>
+
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-field career-field">
+                        <label for="careerSelect">
+                            Target career
+                            <span class="required-mark">*</span>
+                        </label>
+
+                        <div class="select-wrap">
+                            <i class="fa-solid fa-bullseye field-icon"></i>
+
+                            <select id="careerSelect" name="careerSelect" required>
+                                <option value="">Choose your target career</option>
+                                <option value="Software Engineer">Software Engineer</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Frontend Developer">Frontend Developer</option>
+                                <option value="Backend Developer">Backend Developer</option>
+                                <option value="Web Developer">Web Developer</option>
+                                <option value="Python Developer">Python Developer</option>
+                                <option value="Data Analyst">Data Analyst</option>
+                                <option value="Data Scientist">Data Scientist</option>
+                                <option value="AI Engineer">AI Engineer</option>
+                                <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                                <option value="UI/UX Designer">UI/UX Designer</option>
+                                <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                                <option value="Cloud Engineer">Cloud Engineer</option>
+                                <option value="DevOps Engineer">DevOps Engineer</option>
+                                <option value="Product Manager">Product Manager</option>
+                                <option value="Other">Other career</option>
+                            </select>
+
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+
+                        <input class="custom-career-input hidden"
+                               id="customCareerInput"
+                               type="text"
+                               placeholder="Type your target career"
+                               aria-label="Enter a custom target career">
+                    </div>
+
+                </div>
+
+                <!-- CURRENT SKILLS -->
+                <div class="form-field skills-field">
+
+                    <div class="label-row">
+                        <label for="skillsInputBox">
+                            Your current technical skills
+                            <span class="required-mark">*</span>
+                        </label>
+
+                        <span class="skill-count">
+                            <strong id="skillCounter">0</strong>
+                            skills added
+                        </span>
+                    </div>
+
+                    <div class="skills-entry" id="skillsEntry">
+
+                        <div class="skill-chips"
+                             id="skillChips"
+                             aria-live="polite"></div>
+
+                        <div class="skill-input-row">
+                            <i class="fa-solid fa-plus skill-input-plus"></i>
+
+                            <input id="skillsInputBox"
+                                   type="text"
+                                   autocomplete="off"
+                                   placeholder="Type a skill (e.g. Python, SQL, HTML)..."
+                                   aria-label="Type a technical skill">
+
+                            <button class="button button-small button-outline"
+                                    id="addSkillButton"
+                                    type="button">
+                                <i class="fa-solid fa-plus"></i>
+                                Add skill
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="field-hint">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        Press Enter or click Add skill. Add skills you can
+                        currently use, not only skills you have heard of.
+                    </p>
+
+                    <div class="popular-skills-wrap">
+                        <span class="popular-label">QUICK ADD</span>
+
+                        <div class="popular-skills">
+                            <button type="button" class="popular-skill" data-skill="Python">Python <i class="fa-solid fa-plus"></i></button>
+                            <button type="button" class="popular-skill" data-skill="Java">Java <i class="fa-solid fa-plus"></i></button>
+                            <button type="button" class="popular-skill" data-skill="HTML">HTML <i class="fa-solid fa-plus"></i></button>
+                            <button type="button" class="popular-skill" data-skill="CSS">CSS <i class="fa-solid fa-plus"></i></button>
+                            <button type="button" class="popular-skill" data-skill="JavaScript">JavaScript <i class="fa-solid fa-plus"></i></button>
+                            <button type="button" class="popular-skill" data-skill="SQL">SQL <i class="fa-solid fa-plus"></i></button>
+                            <button type="button" class="popular-skill" data-skill="Git">Git <i class="fa-solid fa-plus"></i></button>
+                            <button type="button" class="popular-skill" data-skill="Power BI">Power BI <i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OPTIONAL DETAILS -->
+                <div class="optional-details">
+
+                    <div class="optional-heading">
+                        <span class="optional-heading-icon">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </span>
+
+                        <div>
+                            <h3>Certifications &amp; projects</h3>
+                            <p>Optional details that help add context to your profile.</p>
+                        </div>
+                    </div>
+
+                    <div class="optional-grid">
+                        <div class="form-field">
+                            <label for="certificationsInput">Certifications</label>
+                            <textarea id="certificationsInput"
+                                      rows="2"
+                                      placeholder="e.g. Power BI Fundamentals, Cloud Computing..."></textarea>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="projectsInput">Projects and technologies</label>
+                            <textarea id="projectsInput"
+                                      rows="2"
+                                      placeholder="e.g. EduVision AI — Python, JavaScript, Flask..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANALYZE BUTTON -->
+                <div class="analyze-footer">
+
+                    <div class="privacy-note">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Your information helps personalize your learning plan.</span>
+                    </div>
+
+                    <button class="button button-primary analyze-button"
+                            id="analyzeButton"
+                            type="button">
+
+                        <span class="button-sparkle">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </span>
+
+                        <span class="analyze-button-label">Analyse My Skill Gap</span>
+
+                        <i class="fa-solid fa-arrow-right button-end-icon"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- RESULTS SECTION -->
+            <section class="results-section hidden"
+                     id="resultsSection"
+                     aria-labelledby="resultsTitle"
+                     tabindex="-1">
+
+                <div class="results-heading">
+                    <div>
+                        <span class="section-kicker">STEP 02 · YOUR RESULTS</span>
+                        <h2 id="resultsTitle">Your career-readiness dashboard</h2>
+                        <p id="resultSummary">Your personalized analysis will appear here.</p>
+                    </div>
+
+                    <div class="career-pill">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <span>
+                            <small>Target career</small>
+                            <strong id="resultCareer">Your career</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stats-strip panel">
+
+                    <div class="match-stat">
+                        <div class="score-ring" aria-label="Career skill match">
+                            <svg viewBox="0 0 180 180" aria-hidden="true">
+                                <circle class="score-ring-track" cx="90" cy="90" r="72"></circle>
+                                <circle class="score-ring-progress" id="scoreRingProgress" cx="90" cy="90" r="72"></circle>
+                            </svg>
+
+                            <div class="score-ring-label">
+                                <strong id="matchPercentage">0%</strong>
+                                <span>skill match</span>
+                            </div>
+                        </div>
+
+                        <div class="match-stat-copy">
+                            <span class="stat-eyebrow">CAREER ALIGNMENT</span>
+                            <h3 id="scoreHeadline">Build your core foundation</h3>
+                            <p id="scoreDescription">Your analysis will show the skills to focus on next.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="mini-stat">
+                        <span class="mini-stat-icon purple"><i class="fa-solid fa-check-double"></i></span>
+                        <div><span>Existing skills</span><strong id="existingSkillCount">0</strong></div>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="mini-stat">
+                        <span class="mini-stat-icon coral"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                        <div><span>Missing skills</span><strong id="missingSkillCount">0</strong></div>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="mini-stat">
+                        <span class="mini-stat-icon cyan"><i class="fa-solid fa-diagram-project"></i></span>
+                        <div><span>Roadmap stages</span><strong id="roadmapStageCount">0</strong></div>
+                    </div>
+
+                </div>
+
+                <!-- EXISTING AND MISSING SKILLS -->
+                <div class="analysis-grid">
+
+                    <article class="panel skill-result-panel">
+                        <div class="panel-title-row">
+                            <div>
+                                <span class="section-kicker">WHAT YOU ALREADY KNOW</span>
+                                <h3><span class="title-status-dot green"></span>Existing skills</h3>
+                            </div>
+                            <span class="count-badge green-badge" id="existingCountBadge">0</span>
+                        </div>
+
+                        <p class="panel-description">
+                            Skills in your profile that match the selected career requirements.
+                        </p>
+
+                        <div class="result-skill-list" id="existingSkillsList"></div>
+                    </article>
+
+                    <article class="panel skill-result-panel">
+                        <div class="panel-title-row">
+                            <div>
+                                <span class="section-kicker">YOUR NEXT OPPORTUNITIES</span>
+                                <h3><span class="title-status-dot coral"></span>Skills to develop</h3>
+                            </div>
+                            <span class="count-badge coral-badge" id="missingCountBadge">0</span>
+                        </div>
+
+                        <p class="panel-description">
+                            Prioritize these skills to strengthen your career profile.
+                        </p>
+
+                        <div class="result-skill-list" id="missingSkillsList"></div>
+                    </article>
+
+                </div>
+
+                <!-- NEXT BEST MOVE -->
+                <article class="panel insight-panel">
+                    <div class="insight-icon"><i class="fa-solid fa-bolt"></i></div>
+
+                    <div class="insight-copy">
+                        <span class="section-kicker">YOUR NEXT BEST MOVE</span>
+                        <h3 id="insightTitle">Build your core foundation</h3>
+                        <p id="insightText">Your recommendations will appear after analysis.</p>
+                    </div>
+
+                    <span class="priority-badge" id="insightPriority">PRIORITY</span>
+                </article>
+
+                <!-- PERSONALIZED ROADMAP -->
+                <section class="roadmap-section"
+                         id="roadmapSection"
+                         aria-labelledby="roadmapTitle"
+                         tabindex="-1">
+
+                    <div class="roadmap-heading">
+                        <div>
+                            <span class="section-kicker">STEP 03 · YOUR LEARNING JOURNEY</span>
+                            <h2 id="roadmapTitle">Your Personalized <span>Roadmap</span></h2>
+                            <p>Follow each stage, learn topic by topic, and track your progress as you grow.</p>
+                        </div>
+
+                        <div class="roadmap-overall-card">
+                            <span class="roadmap-icon"><i class="fa-solid fa-route"></i></span>
+                            <div>
+                                <small>Roadmap progress</small>
+                                <strong id="roadmapProgressPercentage">0%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-progress-track">
+                        <div class="roadmap-progress-fill" id="roadmapProgressFill"></div>
+                    </div>
+
+                    <div class="roadmap-layout">
+
+                        <div class="roadmap-main panel">
+                            <div class="roadmap-list-header">
+                                <div>
+                                    <h3><i class="fa-solid fa-map-location-dot"></i> Learning stages</h3>
+                                    <p>Choose a stage to explore its learning topics.</p>
+                                </div>
+
+                                <span class="roadmap-live-badge">
+                                    <i class="fa-solid fa-circle"></i>
+                                    PERSONALIZED
+                                </span>
+                            </div>
+
+                            <div class="roadmap-container" id="roadmapContainer">
+                                <div class="roadmap-empty">
+                                    <i class="fa-solid fa-route"></i>
+                                    <h3>Your roadmap is waiting</h3>
+                                    <p>Complete your profile and analyse your skill gap to generate your learning stages.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="roadmap-aside">
+
+                            <article class="panel quick-actions-panel">
+                                <div class="aside-title">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <h3>Quick Actions</h3>
+                                </div>
+
+                                <button type="button" class="quick-action primary-quick-action" id="continueLearningButton">
+                                    <span class="quick-action-icon"><i class="fa-solid fa-circle-play"></i></span>
+                                    <span><strong>Continue Learning</strong><small>Resume your next topic</small></span>
+                                    <i class="fa-solid fa-arrow-right action-end-icon"></i>
+                                </button>
+
+                                <button type="button" class="quick-action" id="viewRoadmapButton">
+                                    <span class="quick-action-icon"><i class="fa-solid fa-list-check"></i></span>
+                                    <span><strong>View Full Roadmap</strong><small>Explore every stage</small></span>
+                                    <i class="fa-solid fa-chevron-right action-end-icon"></i>
+                                </button>
+
+                                <button type="button" class="quick-action" id="recommendedResourcesButton">
+                                    <span class="quick-action-icon"><i class="fa-solid fa-book-open"></i></span>
+                                    <span><strong>Recommended Resources</strong><small>Explore learning materials</small></span>
+                                    <i class="fa-solid fa-chevron-right action-end-icon"></i>
+                                </button>
+
+                                <button type="button" class="quick-action" id="progressReportButton">
+                                    <span class="quick-action-icon"><i class="fa-regular fa-file-lines"></i></span>
+                                    <span><strong>Your Progress Report</strong><small>Review your achievements</small></span>
+                                    <i class="fa-solid fa-chevron-right action-end-icon"></i>
+                                </button>
+                            </article>
+
+                            <article class="panel motivation-card">
+                                <div class="motivation-stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-sparkles"></i>
+                                </div>
+
+                                <div class="motivation-moon"></div>
+                                <div class="motivation-mountain mountain-back"></div>
+                                <div class="motivation-mountain mountain-front"></div>
+
+                                <div class="motivation-copy">
+                                    <h3>Small Steps<br><span>Lead to Big Dreams</span></h3>
+                                    <span class="motivation-underline"></span>
+                                    <p>You're not just learning skills, you're building your future.</p>
+                                </div>
+
+                                <i class="fa-regular fa-heart motivation-heart"></i>
+                            </article>
+
+                            <article class="panel next-topic-panel">
+                                <span class="section-kicker">UP NEXT</span>
+                                <h3 id="nextTopicTitle">Your next recommended topic</h3>
+                                <p id="nextTopicDescription">Analyse your profile to get your first recommendation.</p>
+
+                                <button type="button"
+                                        class="button button-outline button-full"
+                                        id="openNextTopicButton">
+                                    <i class="fa-solid fa-play"></i>
+                                    Start next topic
+                                </button>
+                            </article>
+
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- LEARNING PROGRESS SUMMARY -->
+                <section class="progress-summary-grid"
+                         id="progressSummary"
+                         aria-label="Learning progress summary"
+                         tabindex="-1">
+
+                    <article class="panel progress-summary-card">
+                        <span class="summary-icon green"><i class="fa-solid fa-circle-check"></i></span>
+                        <div><span>Topics completed</span><strong id="completedTopicCount">0</strong></div>
+                    </article>
+
+                    <article class="panel progress-summary-card">
+                        <span class="summary-icon purple"><i class="fa-solid fa-book-open"></i></span>
+                        <div><span>Topics remaining</span><strong id="remainingTopicCount">0</strong></div>
+                    </article>
+
+                    <article class="panel progress-summary-card">
+                        <span class="summary-icon cyan"><i class="fa-solid fa-flag-checkered"></i></span>
+                        <div><span>Stages completed</span><strong id="completedStageCount">0</strong></div>
+                    </article>
+
+                    <article class="panel progress-summary-card">
+                        <span class="summary-icon orange"><i class="fa-solid fa-chart-line"></i></span>
+                        <div><span>Career readiness</span><strong id="careerReadinessValue">0%</strong></div>
+                    </article>
+
+                </section>
+
+                <!-- NEW: PERMANENT CAREER OPPORTUNITIES SECTION -->
+                <section class="career-opportunities-section hidden"
+                         id="careerOpportunitiesSection"
+                         aria-labelledby="careerOpportunitiesTitle">
+
+                    <div class="career-opportunities-heading">
+                        <span class="section-kicker">YOUR NEXT CHAPTER</span>
+
+                        <h2 id="careerOpportunitiesTitle">
+                            Explore Your Career Opportunities
+                        </h2>
+
+                        <p id="careerOpportunitiesDescription">
+                            Your learning journey is complete. Explore career
+                            pathways related to your selected target career.
+                        </p>
+                    </div>
+
+                    <div class="career-completion-summary">
+                        <span class="career-completion-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </span>
+
+                        <div>
+                            <strong id="careerCompletedName">
+                                Learning Milestone Achieved!
+                            </strong>
+
+                            <p id="careerCompletedMessage">
+                                You have completed your personalized roadmap.
+                                Keep building projects and practical experience
+                                as you prepare for your next career step.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="career-opportunities-grid"
+                         id="careerOpportunitiesGrid"
+                         aria-live="polite">
+
+                        <!-- Career opportunity cards will be generated by JavaScript. -->
+
+                    </div>
+
+                    <p class="career-opportunities-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Completing a learning roadmap is an important
+                        achievement, but employment eligibility also depends
+                        on practical experience, projects, interviews and
+                        employer requirements.
+                    </p>
+
+                </section>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                <span>© 2026 EduVision AI</span>
+                <span>Learn <b>·</b> Build <b>·</b> Grow</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<!-- NEW: CAREER ELIGIBILITY REVEAL FULL-SCREEN CELEBRATION -->
+<section class="career-reveal-overlay hidden"
+         id="careerRevealOverlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="careerRevealTitle"
+         aria-hidden="true">
+
+    <div class="career-reveal-background" aria-hidden="true">
+        <div class="career-reveal-glow career-reveal-glow-one"></div>
+        <div class="career-reveal-glow career-reveal-glow-two"></div>
+        <div class="career-reveal-stars"></div>
+        <div class="career-reveal-particles" id="careerRevealParticles"></div>
+    </div>
+
+    <div class="career-reveal-content">
+
+        <div class="career-reveal-badge">
+            <i class="fa-solid fa-trophy"></i>
+            MILESTONE UNLOCKED
+        </div>
+
+        <div class="career-reveal-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <p class="career-reveal-eyebrow">
+            YOUR LEARNING JOURNEY
+        </p>
+
+        <h1 id="careerRevealTitle">
+            You Did It!
+            <span>Your Future Starts Now.</span>
+        </h1>
+
+        <p class="career-reveal-message"
+           id="careerRevealMessage">
+            Congratulations! You have completed every topic in your
+            personalized learning roadmap.
+        </p>
+
+        <div class="career-reveal-stats">
+
+            <div class="career-reveal-stat">
+                <i class="fa-solid fa-circle-check"></i>
+                <strong id="careerRevealCompletedCount"></strong>
+                <span> All The Topics have completed</span>
+            </div>
+
+            <div class="career-reveal-stat">
+                <i class="fa-solid fa-flag-checkered"></i>
+                <strong id="careerRevealStageCount"></strong>
+                <span>All The Best</span>
+            </div>
+
+            <div class="career-reveal-stat">
+                <i class="fa-solid fa-bullseye"></i>
+                <strong id="careerRevealCareer">Career</strong>
+                <span>Target career</span>
+            </div>
+
+        </div>
+
+        <p class="career-reveal-subtitle">
+            Every completed topic brought you one step closer
+            to your dream career.
+        </p>
+
+        
+
+        <p class="career-reveal-footer">
+            EDUVISION AI <span>·</span> LEARN <span>·</span> BUILD <span>·</span> GROW
+        </p>
+
+    </div>
+
+</section>
+
+<!-- TOPIC DETAILS MODAL -->
+<div class="topic-modal"
+     id="topicModal"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="modalTopicTitle">
+
+    <div class="topic-modal-backdrop" id="topicModalBackdrop"></div>
+
+    <div class="topic-modal-dialog" role="document">
+
+        <div class="topic-modal-header">
+            <span class="modal-topic-icon"><i class="fa-solid fa-book-open"></i></span>
+
+            <div class="modal-heading-copy">
+                <span class="section-kicker" id="modalTopicStage">YOUR LEARNING TOPIC</span>
+                <h2 id="modalTopicTitle">Topic title</h2>
+            </div>
+
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close topic details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="modal-topic-description" id="modalTopicDescription">Learn this topic step by step.</p>
+
+        <div class="modal-topic-meta">
+            <span><i class="fa-regular fa-clock"></i> <span id="modalTopicDuration">20 min</span></span>
+            <span class="difficulty-pill" id="modalTopicDifficulty">Beginner</span>
+            <span class="modal-stage-pill" id="modalTopicTag">Learning topic</span>
+        </div>
+
+        <div class="topic-resource-preview" id="topicResourcePreview">
+            <i class="fa-brands fa-youtube"></i>
+            <div>
+                <strong>Ready to learn?</strong>
+                <span>Open a learning resource, study the topic, then mark it as completed.</span>
+            </div>
+        </div>
+
+        <div class="topic-modal-actions">
+            <a class="button button-primary"
+               id="youtubeTopicLink"
+               href="https://www.youtube.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-brands fa-youtube"></i>
+                Watch on YouTube
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+            <a class="button button-outline"
+               id="learningResourcesLink"
+               href="https://developer.mozilla.org/"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-solid fa-book-open"></i>
+                Learning resources
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+            <button class="button button-outline" id="practiceTopicButton" type="button">
+                <i class="fa-solid fa-code"></i>
+                Practice activities
+            </button>
+
+            <button class="button button-complete" id="modalDone" type="button">
+                <i class="fa-solid fa-check"></i>
+                Mark as completed
+            </button>
+        </div>
+
+        <div class="topic-completion-message hidden" id="topicCompletionMessage" role="status">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Great! You have completed this topic.</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<!-- PROGRESS REPORT / RESOURCE MODAL -->
+<div class="utility-modal"
+     id="utilityModal"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="utilityModalTitle">
+
+    <div class="utility-modal-backdrop" id="utilityModalBackdrop"></div>
+
+    <div class="utility-modal-dialog" role="document">
+
+        <button type="button"
+                class="modal-close utility-modal-close"
+                id="utilityModalClose"
+                aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <span class="modal-topic-icon">
+            <i class="fa-solid fa-chart-column" id="utilityModalIcon"></i>
+        </span>
+
+        <h2 id="utilityModalTitle">Your progress report</h2>
+        <div id="utilityModalContent"></div>
+
+    </div>
+</div>
+
+<!-- EXISTING JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/skill-gap-analyzer.js') }}" defer></script>
+
+</body>
+</html>

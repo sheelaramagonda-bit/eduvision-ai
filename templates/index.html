@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduVision AI | Smart Student Learning Platform</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= STARS ================= -->
+
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <!-- ================= BACKGROUND ================= -->
+
+    <div class="background">
+
+        <div class="aurora aurora1"></div>
+        <div class="aurora aurora2"></div>
+
+        <div class="blur blur1"></div>
+        <div class="blur blur2"></div>
+
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>EduVision AI</span>
+            </div>
+
+            <ul class="nav-links">
+
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+
+<li><a href="{{ url_for('features') }}">Features</a></li>
+
+<li><a href="{{ url_for('modules') }}">modules</a></li>
+
+<li><a href="{{ url_for('about') }}">About</a></li>
+
+<li><a href="{{ url_for('contact') }}">Contact</a></li>
+</ul>
+
+            <div class="nav-buttons">
+
+                <a href="/login" class="login-btn">
+                    Login
+                </a>
+
+                <a href="/register" class="start-btn">
+                    Get Started
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+ 
+    <!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <!-- LEFT SIDE -->
+    <div class="hero-left">
+
+        <div class="tag">
+            <i class="fa-solid fa-sparkles"></i>
+            NEXT GENERATION AI EDUCATION PLATFORM
+        </div>
+
+        <h1>
+            Think Smarter<br>
+            Work Wiser<br>
+            <span>Dream Bigger</span>
+        </h1>
+
+        <p>
+            EduVision AI helps students learn faster, improve coding skills,
+            build ATS-friendly resumes, prepare for interviews,
+            receive AI-powered course recommendations, and track
+            learning progress—all from one intelligent platform.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/register" class="primary-btn">
+                Get Started
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#modules" class="secondary-btn">
+                Explore Modules
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <h2>0</h2>
+                <p>Students</p>
+            </div>
+
+            <div>
+                <h2>100+</h2>
+                <p>Courses</p>
+            </div>
+
+            <div>
+                <h2>0%</h2>
+                <p>Success Rate</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+    <img
+        src="{{ url_for('static', filename='images/eduvisionimage.png') }}"
+        alt="EduVision AI Robot"
+        class="hero-image"><div class="floating-icons">
+
+
+</div>
+</section>
+
+
+
+<!-- ================= TRUST SECTION ================= -->
+
+<section class="trusted">
+
+    <p>Trusted Learning Experience</p>
+
+    <p>
+        Empowering learners with knowledge, skills and opportunities
+        for a brighter future.
+    </p>
+
+    <div class="line"></div>
+
+</section>
+
+<!-- ================= MODULES ================= -->
+
+<section class="modules" id="modules">
+
+    <h2>Everything You Need In One Platform</h2>
+
+    <p>AI-powered tools designed for students.</p>
+
+    <div class="module-grid">
+
+        <div class="module-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>Skill Gap Analyzer</h3>
+        </div>
+
+        <div class="module-card">
+            <i class="fa-solid fa-file-lines"></i>
+            <h3>Resume Builder</h3>
+        </div>
+
+        <div class="module-card">
+            <i class="fa-solid fa-code"></i>
+            <h3>Coding Practice</h3>
+        </div>
+
+        <div class="module-card">
+            <i class="fa-solid fa-microphone"></i>
+            <h3>Mock Interview</h3>
+        </div>
+
+
+        <div class="module-card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Dashboard</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<div class="cursor-glow"></div>
+
+</body>
+</html>

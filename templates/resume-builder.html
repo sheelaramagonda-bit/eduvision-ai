@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduVision AI | Resume Builder</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/resume-builder.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="resume-builder-app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="builder-sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="brand-info">
+                <h2>EduVision AI</h2>
+                <span>Smart Learning Platform</span>
+            </div>
+
+        </div>
+
+        <nav class="builder-navigation">
+
+            <a href="{{ url_for('dashboard') }}" class="builder-nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('skill_gap_analyzer') }}" class="builder-nav-item">
+                <i class="fa-solid fa-robot"></i>
+                <span>Skill Gap Analyzer</span>
+            </a>
+
+            <a href="{{ url_for('coding') }}" class="builder-nav-item">
+                <i class="fa-solid fa-code"></i>
+                <span>Coding Practice</span>
+            </a>
+
+            <a href="{{ url_for('resume_builder') }}" class="builder-nav-item active">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Resume Builder</span>
+            </a>
+
+            <a href="{{ url_for('interview') }}" class="builder-nav-item">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <span>Mock Interview</span>
+            </a>
+
+            <div class="navigation-heading">
+                PERSONAL
+            </div>
+
+            <a href="{{ url_for('notification') }}" class="builder-nav-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+
+            <a href="{{ url_for('user_management') }}" class="builder-nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            <div>
+                <strong>Build Your Future</strong>
+                <span>Powered by EduVision AI</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+
+    <main class="builder-main">
+
+        <!-- TOPBAR -->
+
+        <header class="builder-topbar">
+
+            <div class="topbar-title">
+
+                <div class="title-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+
+                <div>
+                    <h1>Resume Builder</h1>
+                    <p>Create your professional resume with AI</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-user">
+
+                <button class="notification-button" type="button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span>{{ session.get('user_name', 'User') }}</span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- BUILDER WORKSPACE -->
+
+        <section class="builder-workspace">
+
+            <!-- LEFT STEP PANEL -->
+
+            <aside class="builder-step-panel">
+
+                <div class="step-panel-header">
+
+                    <span class="small-label">RESUME CREATOR</span>
+
+                    <h2>Your Information</h2>
+
+                    <p>Complete each section to build your resume.</p>
+
+                </div>
+
+                <div class="resume-progress">
+
+                    <div class="progress-header">
+                        <span>Completion</span>
+                        <strong id="completionPercentage">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar" id="completionBar"></div>
+                    </div>
+
+                </div>
+
+                <!-- BUILDER STEPS -->
+
+                <div class="builder-steps" id="builderSteps">
+
+                    <button type="button" class="builder-step active" data-step="personal">
+                        <span class="step-circle">01</span>
+                        <span class="step-text">Personal Information</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="career">
+                        <span class="step-circle">02</span>
+                        <span class="step-text">Career &amp; Objective</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="education">
+                        <span class="step-circle">03</span>
+                        <span class="step-text">Education</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="experience">
+                        <span class="step-circle">04</span>
+                        <span class="step-text">Experience</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="skills">
+                        <span class="step-circle">05</span>
+                        <span class="step-text">Skills</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="projects">
+                        <span class="step-circle">06</span>
+                        <span class="step-text">Projects</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="certifications">
+                        <span class="step-circle">07</span>
+                        <span class="step-text">Certifications</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="achievements">
+                        <span class="step-circle">08</span>
+                        <span class="step-text">Achievements</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="languages">
+                        <span class="step-circle">09</span>
+                        <span class="step-text">Languages</span>
+                    </button>
+
+                    <button type="button" class="builder-step" data-step="links">
+                        <span class="step-circle">10</span>
+                        <span class="step-text">Links</span>
+                    </button>
+
+                </div>
+
+                <button type="button" class="create-resume-button" id="createResumeButton">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Create Resume</span>
+                </button>
+
+            </aside>
+
+
+            <!-- CENTER FORM PANEL -->
+
+            <section class="builder-form-panel">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <div class="builder-form-section active" id="personalSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div>
+                            <h2>Personal Information</h2>
+                            <p>Tell us about yourself.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="photo-upload-box">
+
+                        <div class="photo-preview" id="photoPreview">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="photo-upload-info">
+
+                            <h3>Profile Photo</h3>
+                            <p>Add a professional photo to your resume.</p>
+
+                            <label for="profilePhoto" class="upload-photo-button">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                Upload Photo
+                            </label>
+
+                            <input
+                                type="file"
+                                id="profilePhoto"
+                                accept="image/png,image/jpeg"
+                                hidden
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="fullName">Full Name <span>*</span></label>
+                            <input type="text" id="fullName" placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span>*</span></label>
+                            <input type="email" id="email" placeholder="you@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span>*</span></label>
+                            <input type="tel" id="phone" placeholder="+91 98765 43210">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="City, State, Country">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="linkedin">LinkedIn Profile</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourname">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="github">GitHub</label>
+                            <input type="url" id="github" placeholder="https://github.com/yourname">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="portfolio">Portfolio</label>
+                            <input type="url" id="portfolio" placeholder="https://yourportfolio.com">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CAREER -->
+
+                <div class="builder-form-section" id="careerSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+
+                        <div>
+                            <h2>Career &amp; Objective</h2>
+                            <p>Tell us what kind of role you are targeting.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="jobTitle">Target Job Role <span>*</span></label>
+                            <input type="text" id="jobTitle" placeholder="e.g. Software Developer">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="careerObjective">Career Objective</label>
+                            <textarea id="careerObjective" rows="6" placeholder="Describe your career goals..."></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EDUCATION -->
+
+                <div class="builder-form-section" id="educationSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div>
+                            <h2>Education</h2>
+                            <p>Add your educational qualifications.</p>
+                        </div>
+
+                    </div>
+
+                    <div id="educationContainer">
+
+                        <div class="repeatable-card">
+
+                            <div class="form-grid">
+
+                                <div class="form-group full-width">
+                                    <label>Degree / Course</label>
+                                    <input type="text" class="education-degree" placeholder="B.Tech in Computer Science">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Institution</label>
+                                    <input type="text" class="education-institution" placeholder="College / University">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Graduation Year</label>
+                                    <input type="text" class="education-year" placeholder="2024">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>CGPA / Percentage</label>
+                                    <input type="text" class="education-grade" placeholder="8.5 CGPA">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="add-entry-button" id="addEducationButton">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Another Education
+                    </button>
+
+                </div>
+
+
+                <!-- EXPERIENCE -->
+
+                <div class="builder-form-section" id="experienceSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+
+                        <div>
+                            <h2>Experience</h2>
+                            <p>Add your work or internship experience.</p>
+                        </div>
+
+                    </div>
+
+                    <div id="experienceContainer">
+
+                        <div class="repeatable-card">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" class="experience-title" placeholder="Software Developer Intern">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Company</label>
+                                    <input type="text" class="experience-company" placeholder="Company Name">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="text" class="experience-start" placeholder="June 2023">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="text" class="experience-end" placeholder="August 2023">
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Responsibilities / Achievements</label>
+                                    <textarea class="experience-description" rows="6" placeholder="Describe your responsibilities and achievements..."></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="add-entry-button" id="addExperienceButton">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Another Experience
+                    </button>
+
+                </div>
+
+
+                <!-- SKILLS -->
+
+                <div class="builder-form-section" id="skillsSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+
+                        <div>
+                            <h2>Skills</h2>
+                            <p>Add your technical and professional skills.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="technicalSkills">Technical Skills</label>
+                        <textarea id="technicalSkills" rows="5" placeholder="Python, Flask, JavaScript, SQL, HTML, CSS..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="softSkills">Soft Skills</label>
+                        <textarea id="softSkills" rows="5" placeholder="Communication, Leadership, Problem Solving..."></textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECTS -->
+
+                <div class="builder-form-section" id="projectsSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+
+                        <div>
+                            <h2>Projects</h2>
+                            <p>Showcase your most important projects.</p>
+                        </div>
+
+                    </div>
+
+                    <div id="projectsContainer">
+
+                        <div class="repeatable-card">
+
+                            <div class="form-grid">
+
+                                <div class="form-group full-width">
+                                    <label>Project Name</label>
+                                    <input type="text" class="project-name" placeholder="Project Name">
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Technologies Used</label>
+                                    <input type="text" class="project-technologies" placeholder="Python, Flask, SQLite...">
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Project Description</label>
+                                    <textarea class="project-description" rows="6" placeholder="Describe what you built and what problem it solves..."></textarea>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Project Link</label>
+                                    <input type="url" class="project-link" placeholder="https://github.com/...">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="add-entry-button" id="addProjectButton">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Another Project
+                    </button>
+
+                </div>
+
+
+                <!-- CERTIFICATIONS -->
+
+                <div class="builder-form-section" id="certificationsSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+
+                        <div>
+                            <h2>Certifications</h2>
+                            <p>Add relevant certifications and courses.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="certifications">Certifications</label>
+                        <textarea id="certifications" rows="8" placeholder="Certification name — Issuing organization — Year"></textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- ACHIEVEMENTS -->
+
+                <div class="builder-form-section" id="achievementsSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+
+                        <div>
+                            <h2>Achievements</h2>
+                            <p>Highlight awards and important accomplishments.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="achievements">Achievements</label>
+                        <textarea id="achievements" rows="8" placeholder="Add your achievements, awards, competitions, leadership roles..."></textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- LANGUAGES -->
+
+                <div class="builder-form-section" id="languagesSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+
+                        <div>
+                            <h2>Languages</h2>
+                            <p>Add languages you can communicate in.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="languages">Languages</label>
+                        <textarea id="languages" rows="6" placeholder="English — Fluent&#10;Kannada — Native&#10;Hindi — Intermediate"></textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- LINKS -->
+
+                <div class="builder-form-section" id="linksSection">
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-link"></i>
+                        </div>
+
+                        <div>
+                            <h2>Links</h2>
+                            <p>Add your professional online presence.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="linkedinFinal">LinkedIn</label>
+                            <input type="url" id="linkedinFinal" placeholder="https://linkedin.com/in/yourname">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="githubFinal">GitHub</label>
+                            <input type="url" id="githubFinal" placeholder="https://github.com/yourname">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="portfolioFinal">Portfolio</label>
+                            <input type="url" id="portfolioFinal" placeholder="https://yourportfolio.com">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORM NAVIGATION -->
+
+                <div class="form-navigation">
+
+                    <button type="button" class="form-nav-button previous" id="previousStepButton">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </button>
+
+                    <button type="button" class="form-nav-button next" id="nextStepButton">
+                        Next
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT LIVE PREVIEW -->
+
+            <section class="builder-preview-panel">
+
+                <div class="preview-topbar">
+
+                    <div class="preview-heading">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                        <div>
+                            <h2>Live Preview</h2>
+                            <span>Your resume will appear here</span>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-template">
+                        <span>Modern</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+
+                </div>
+
+
+                <!-- RESUME PAPER -->
+
+                <div class="resume-preview-wrapper">
+
+                    <article class="resume-document" id="resumeDocument">
+
+                        <header class="document-header">
+
+                            <div class="document-photo" id="previewPhoto">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div class="document-identity">
+                                <h1 id="previewName">Your Name</h1>
+                                <h2 id="previewJobTitle">Professional Title</h2>
+                            </div>
+
+                        </header>
+
+
+                        <div class="document-contact">
+
+                            <span id="previewEmail">
+                                <i class="fa-solid fa-envelope"></i>
+                                your@email.com
+                            </span>
+
+                            <span id="previewPhone">
+                                <i class="fa-solid fa-phone"></i>
+                                +91 XXXXX XXXXX
+                            </span>
+
+                            <span id="previewLocation">
+                                <i class="fa-solid fa-location-dot"></i>
+                                Your Location
+                            </span>
+
+                        </div>
+
+
+                        <div class="document-links">
+
+                            <span id="previewLinkedin">
+                                <i class="fa-brands fa-linkedin"></i>
+                                LinkedIn
+                            </span>
+
+                            <span id="previewGithub">
+                                <i class="fa-brands fa-github"></i>
+                                GitHub
+                            </span>
+
+                        </div>
+
+
+                        <div class="document-divider"></div>
+
+
+                        <section class="document-section">
+
+                            <h3>PROFESSIONAL SUMMARY</h3>
+
+                            <p id="previewSummary">
+                                Your professional summary will appear here after you create your resume.
+                            </p>
+
+                        </section>
+
+
+                        <section class="document-section">
+
+                            <h3>SKILLS</h3>
+
+                            <div class="preview-skills" id="previewSkills">
+                                <span>Python</span>
+                                <span>JavaScript</span>
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>SQL</span>
+                            </div>
+
+                        </section>
+
+
+                        <section class="document-section">
+
+                            <h3>EXPERIENCE</h3>
+
+                            <div id="previewExperience">
+
+                                <div class="preview-entry">
+
+                                    <div>
+                                        <strong>Your Experience</strong>
+                                        <span>Company Name</span>
+                                    </div>
+
+                                    <small>2023 – Present</small>
+
+                                </div>
+
+                                <p>Your professional experience will appear here.</p>
+
+                            </div>
+
+                        </section>
+
+
+                        <section class="document-section">
+
+                            <h3>EDUCATION</h3>
+
+                            <div id="previewEducation">
+
+                                <div class="preview-entry">
+
+                                    <div>
+                                        <strong>Your Degree</strong>
+                                        <span>Your Institution</span>
+                                    </div>
+
+                                    <small>2024</small>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <section class="document-section">
+
+                            <h3>PROJECTS</h3>
+
+                            <div id="previewProjects">
+
+                                <div class="preview-project">
+                                    <strong>Your Project</strong>
+                                    <span>Technologies used</span>
+                                    <p>Your project description will appear here.</p>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <section class="document-section">
+
+                            <h3>CERTIFICATIONS</h3>
+
+                            <p id="previewCertifications">
+                                Your certifications will appear here.
+                            </p>
+
+                        </section>
+
+
+                        <section class="document-section">
+
+                            <h3>ACHIEVEMENTS</h3>
+
+                            <p id="previewAchievements">
+                                Your achievements will appear here.
+                            </p>
+
+                        </section>
+
+
+                        <section class="document-section">
+
+                            <h3>LANGUAGES</h3>
+
+                            <p id="previewLanguages">
+                                Your languages will appear here.
+                            </p>
+
+                        </section>
+
+                    </article>
+
+                </div>
+
+
+                <!-- EXPORT BAR -->
+
+                <div class="preview-export-bar">
+
+                    <button type="button" class="export-button pdf" id="downloadPdfButton">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>PDF</span>
+                    </button>
+
+                    <button type="button" class="export-button word" id="downloadWordButton">
+                        <i class="fa-solid fa-file-word"></i>
+                        <span>Word</span>
+                    </button>
+
+                    
+                
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='js/resume-builder.js') }}"></script>
+
+</body>
+</html>
