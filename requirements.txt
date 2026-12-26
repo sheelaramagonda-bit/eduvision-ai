@@ -1,0 +1,10 @@
+Flask
+Flask-SQLAlchemy
+Flask-Mail
+Werkzeug
+gunicorn
+groq
+python-dotenv
+itsdangerous
+email-validator
+requests
